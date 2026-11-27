@@ -1,0 +1,26 @@
+.wall {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .wall {
+    grid-template-columns: repeat(auto-fit, minmax(var(--size-card-min), 1fr));
+  }
+}
+
+/* Wrappers that bring several cards let those cards join the wall. */
+.wall > :not(section) {
+  display: contents;
+}
+
+/* Packing is on (set by the component once it can measure): tiny rows, each card spans its own height. */
+.wall[data-masonry='on'] {
+  grid-auto-rows: var(--space-4);
+}
+
+.wall > *,
+.wall > * > * {
+  align-self: start;
+}

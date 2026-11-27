@@ -1,0 +1,589 @@
+/* Planned dates, my planned dates and date-change requests (Flow 14c-1, screen c6). Tokens only. Mobile first. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .twoCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- summary ---------- */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.summaryText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.summaryLine {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.summaryAlert {
+  margin-top: var(--space-12);
+}
+
+/* ---------- warnings ---------- */
+
+.warningList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.warningLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--color-warning-text);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.warningLine > svg {
+  flex: none;
+}
+
+.warningLine > span {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ---------- chapters: one markup, a card on a narrow container and a grid row on a wide one ---------- */
+
+.chapterBlock {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.chapterHeader {
+  display: none;
+}
+
+.chapterList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name order'
+    'start start'
+    'end end'
+    'periods status'
+    'notes notes'
+    'actions actions'
+    'history history';
+  align-items: start;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.excluded {
+  background: var(--color-bg-sunken);
+}
+
+.excluded .chapterName {
+  color: var(--color-text-secondary);
+}
+
+.cOrder {
+  grid-area: order;
+  display: flex;
+  gap: var(--space-4);
+  justify-self: end;
+}
+
+.cOrder:empty {
+  display: none;
+}
+
+.cName {
+  grid-area: name;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chapterName {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cPeriods {
+  grid-area: periods;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--font-size-md);
+}
+
+.cStart {
+  grid-area: start;
+  min-width: 0;
+}
+
+.cEnd {
+  grid-area: end;
+  min-width: 0;
+}
+
+.cStart,
+.cEnd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.miniLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cStatus {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.cNotes {
+  grid-area: notes;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.cNotes:empty {
+  display: none;
+}
+
+.cNotes p {
+  margin: 0;
+}
+
+.cActions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.cActions:empty {
+  display: none;
+}
+
+.cHistory {
+  grid-area: history;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-12);
+  list-style: none;
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+}
+
+@container (min-width: 480px) {
+  .chapter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      'name order'
+      'start end'
+      'periods status'
+      'notes notes'
+      'actions actions'
+      'history history';
+  }
+}
+
+@container (min-width: 960px) {
+  .chapterHeader {
+    display: grid;
+    grid-template-columns: calc(var(--space-64) + var(--space-8)) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1.2fr);
+    gap: var(--space-12);
+    margin-bottom: var(--space-8);
+    padding: 0 calc(var(--space-16) + var(--border-width-1));
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .chapter {
+    grid-template-columns: calc(var(--space-64) + var(--space-8)) minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1.3fr) minmax(0, 1.2fr);
+    grid-template-areas:
+      'order name periods start end status'
+      '. notes notes notes notes notes'
+      '. actions actions actions actions actions'
+      '. history history history history history';
+  }
+
+  .miniLabel {
+    display: none;
+  }
+
+  .cOrder {
+    justify-self: start;
+  }
+
+  .cStatus {
+    justify-content: flex-start;
+  }
+
+  .cPeriods {
+    min-height: var(--size-control-md);
+    justify-content: center;
+  }
+
+}
+
+/* ---------- save bar ---------- */
+
+.saveBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.saveText {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.saveError {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.saveButtons {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-8);
+}
+
+.saveButtons > * {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .saveBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .saveButtons {
+    flex-direction: row;
+  }
+
+  .saveButtons > * {
+    width: auto;
+  }
+}
+
+/* ---------- lock panel ---------- */
+
+.lockList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lockItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.lockText {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.lockForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: start;
+}
+
+@media (min-width: 640px) {
+  .lockForm {
+    grid-template-columns: minmax(0, 20rem) auto;
+    align-items: end;
+  }
+}
+
+/* ---------- spread drawer ---------- */
+
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  padding: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.previewBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-16);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.previewTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.previewList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.previewRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  overflow-wrap: anywhere;
+}
+
+.previewName,
+.previewDates {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* ---------- requests ---------- */
+
+.requestGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .requestGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.requestCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.requestHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.requestNo {
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-semibold);
+}
+
+.requestTitle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.dateChange {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.dateChange > svg {
+  flex: none;
+}
+
+.reasonText {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.requestActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin-top: var(--space-4);
+}
+
+/* ---------- my planned dates ---------- */
+
+.myGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .myGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .myGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.myGrid > li {
+  display: flex;
+  min-width: 0;
+}
+
+.myCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.myCard > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.myHead {
+  align-items: flex-start;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}

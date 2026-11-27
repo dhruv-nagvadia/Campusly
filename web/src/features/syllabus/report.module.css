@@ -1,0 +1,390 @@
+/* Syllabus coverage report and the syllabus sheet (Flow 14c-2, screen c10; sheet also used on c2). Tokens only. Mobile first.
+   The sheet is a card on screen and the printed A4 landscape page on paper. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.screenPart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .headerActions > * {
+    width: 100%;
+  }
+}
+
+.sheetCard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .sheetCard {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+    align-items: end;
+  }
+}
+
+/* ---------- the sheet ---------- */
+
+.sheet {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 640px) {
+  .sheet {
+    padding: var(--space-24);
+  }
+}
+
+.school {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.schoolName {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  align-self: center;
+  margin: 0;
+  padding: var(--space-4) var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-strong);
+  border-bottom: var(--border-width-1) solid var(--color-border-strong);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 1024px) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fact dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.classBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- rows: cards below a wide sheet, a table from a wide sheet (always a table on paper) ---------- */
+
+.tableWide {
+  display: none;
+  overflow-x: auto;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.totalCard {
+  background: var(--color-bg-sunken);
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+}
+
+.cardTitle {
+  font-weight: var(--font-weight-semibold);
+}
+
+@container (min-width: 1024px) {
+  .tableWide {
+    display: block;
+  }
+
+  .cards {
+    display: none;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-8) var(--space-6);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table thead th {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.table tbody th.rowHead {
+  font-weight: var(--font-weight-semibold);
+}
+
+.table th.num,
+.table td.num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalRow th,
+.totalRow td {
+  background: var(--color-bg-sunken);
+  font-weight: var(--font-weight-semibold);
+}
+
+.noTeacher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* ---------- the syllabus sheet (c2 print page; hidden on screen) ---------- */
+
+.syllabusPrint {
+  display: none;
+}
+
+.unitBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  break-inside: avoid-page;
+}
+
+.chapterList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chapterItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  break-inside: avoid;
+}
+
+.chapterTitle {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-16);
+  font-weight: var(--font-weight-semibold);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 0 var(--space-16);
+  font-size: var(--font-size-md);
+}
+
+/* ---------- on paper ---------- */
+
+@page report {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@page syllabus {
+  size: A4;
+  margin: 10mm;
+}
+
+@media print {
+  .page {
+    display: block;
+  }
+
+  .syllabusPrint {
+    display: flex;
+  }
+
+  /* Paper is white: use the system colours so the Dark theme still prints dark text on light paper. */
+  .sheet {
+    page: report;
+    color-scheme: light;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-muted: CanvasText;
+    --color-text-link: CanvasText;
+    --color-success-text: CanvasText;
+    --color-warning-text: CanvasText;
+    --color-danger-text: CanvasText;
+    --color-info-text: CanvasText;
+    --color-bg-sunken: Canvas;
+    --color-border-default: GrayText;
+    --color-border-strong: GrayText;
+    max-width: none;
+    padding: 0;
+    color: CanvasText;
+    background: Canvas;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .sheet.syllabusPrint {
+    page: syllabus;
+  }
+
+  .tableWide {
+    display: block;
+    overflow: visible;
+  }
+
+  .cards {
+    display: none;
+  }
+
+  .table thead {
+    display: table-header-group;
+  }
+
+  .table tr {
+    break-inside: avoid;
+  }
+
+  .classBlock {
+    break-inside: auto;
+  }
+
+  .heading {
+    break-after: avoid;
+  }
+}

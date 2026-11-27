@@ -1,0 +1,98 @@
+/* Flow 14a-2, screen A14: the consent list on paper. Hidden on screen; only the list is printed (the app root is hidden while printing). Tokens only. */
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .printOnly {
+    display: flex;
+  }
+
+  /* Paper is white: use the system colours so the Dark theme still prints dark text on light paper. */
+  .sheet {
+    color-scheme: light;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-border-default: GrayText;
+    --color-border-strong: GrayText;
+    color: CanvasText;
+    background: Canvas;
+  }
+}
+
+.sheet {
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  font-size: var(--font-size-md);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-24);
+  margin: 0;
+  padding: var(--space-12) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.facts dd {
+  margin: 0 0 var(--space-8);
+  font-weight: var(--font-weight-semibold);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  break-after: avoid;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-4) var(--space-8);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.table tr {
+  break-inside: avoid;
+}
+
+.sign {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-24);
+  margin: var(--space-24) 0 0;
+}
+
+.blank {
+  display: inline-block;
+  min-width: var(--space-64);
+  width: 12rem;
+  border-bottom: var(--border-width-1) solid var(--color-border-strong);
+}

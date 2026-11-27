@@ -1,0 +1,690 @@
+/* Flow 14a-4, staff side: chat oversight (a20) and the teacher's chat (a19). Tokens only. Mobile first.
+   The list of chats is cards below a wide container and a table from it (container query: the menu takes a share of the screen). */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.busy {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.modeLine {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.strong {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .headerActions > * {
+    width: 100%;
+  }
+}
+
+/* ---------- tiles ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-12);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.tileButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  flex: 1;
+  min-width: 0;
+  min-height: var(--size-touch);
+  padding: var(--space-12);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 640px) {
+  .tileButton {
+    padding: var(--space-16);
+  }
+}
+
+.tileButton:hover {
+  background: var(--color-bg-hover);
+}
+
+.tileButton[aria-pressed='true'] {
+  background: var(--color-bg-selected);
+}
+
+.tileButton:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.tileLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.tileValue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.accentValue {
+  color: var(--color-warning-text);
+}
+
+/* ---------- filters ---------- */
+
+.filterBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+.filterToggle {
+  align-self: flex-start;
+}
+
+.filters {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.filtersOpen {
+  display: grid;
+}
+
+@media (min-width: 640px) {
+  .filterToggle {
+    display: none;
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.filterActions {
+  display: flex;
+  padding: 0 var(--space-16) var(--space-16);
+}
+
+.logTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .logTools {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.logButton {
+  display: flex;
+}
+
+@media (max-width: 639px) {
+  .logButton > * {
+    width: 100%;
+  }
+}
+
+/* ---------- list: cards below, table from a wide container ---------- */
+
+.switcher {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.tableWide {
+  display: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: var(--space-16);
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 960px) {
+  .tableWide {
+    display: block;
+  }
+
+  .cards {
+    display: none;
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.card > * {
+  max-width: 100%;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .actions,
+  .actions > button {
+    align-self: stretch;
+    width: 100%;
+  }
+}
+
+/* ---------- dialogs ---------- */
+
+.dialogStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.footerButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .footerButtons {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .footerButtons > * {
+    width: 100%;
+  }
+}
+
+/* ---------- review drawer ---------- */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fact dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.fact dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dayGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.dayHeading {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.reviewList,
+.accessList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviewMessage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.reviewMessage[data-side='teacher'] {
+  background: var(--color-bg-sunken);
+}
+
+.messageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+}
+
+.who {
+  overflow-wrap: anywhere;
+}
+
+.messageText {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.reportOpen,
+.reportDone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+}
+
+.reportOpen {
+  color: var(--color-warning-text);
+  background: var(--color-warning-soft);
+}
+
+.reportDone {
+  background: var(--color-bg-sunken);
+}
+
+.reportLine {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  margin: 0;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.accessRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-8) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  overflow-wrap: anywhere;
+}
+
+.accessRow:first-child {
+  border-top: 0;
+}
+
+.drawerFooter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .actionRow {
+    flex-direction: column;
+  }
+
+  .actionRow > * {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .drawerFooter .actionRow {
+    justify-content: flex-end;
+  }
+}
+
+/* ---------- teacher chat (a19): the list, and the thread beside it from 1024 ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 22.5rem) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* A phone or tablet shows the list or the thread; from 1024 both. */
+@media (max-width: 1023px) {
+  .hideNarrow {
+    display: none;
+  }
+}
+
+.listPane,
+.threadCol {
+  min-width: 0;
+}
+
+.listTools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16) var(--space-16);
+}
+
+.threadList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.threadList > li + li {
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.threadRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: var(--size-touch);
+  padding: var(--space-12) var(--space-16);
+  color: inherit;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.threadRow:hover {
+  background: var(--color-bg-hover);
+}
+
+.threadRow:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: calc(var(--space-2) * -1);
+}
+
+.threadRowActive {
+  background: var(--color-bg-selected);
+}
+
+.rowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.unreadName {
+  color: var(--color-text-primary);
+}
+
+.preview {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.threadPane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.threadTitle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.threadName {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-touch);
+  color: var(--color-text-link);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.backLink:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .backLink {
+    display: none;
+  }
+}
+
+.pickAChat {
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- new message picker ---------- */
+
+.pickerTools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .pickerTools {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.pickList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pickRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-12) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.pickRow:first-child {
+  border-top: 0;
+}
+
+.pickRow > .cell {
+  flex: 1 1 12rem;
+}
+
+@media (max-width: 639px) {
+  .pickRow > button {
+    width: 100%;
+  }
+}
+
+.pickPager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+  padding-top: var(--space-12);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.pickPagerButtons {
+  display: flex;
+  gap: var(--space-8);
+}

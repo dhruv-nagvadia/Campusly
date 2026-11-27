@@ -1,0 +1,147 @@
+/* Flow 15c-1: c6 acknowledgement tracker (table from 640, cards below), the informed dialog and the print list. Tokens only. Mobile first; breakpoints 640 / 1024 / 1536 only. */
+
+.pickGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .pickGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.filterNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+
+.tableWrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.cards {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 639px) {
+  .tableWrap {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  vertical-align: bottom;
+}
+
+.roll {
+  white-space: nowrap;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.facts p {
+  margin: 0;
+}
+
+.dateField {
+  max-width: 100%;
+}
+
+/* ---------- print list (hidden on screen) ---------- */
+
+.printHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.printTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.printTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.printTable th,
+.printTable td {
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+}

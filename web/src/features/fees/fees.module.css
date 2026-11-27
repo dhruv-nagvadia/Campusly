@@ -1,0 +1,721 @@
+/* Layout pieces for the Flow 11 fee pages (heads, structures, concessions, opening dues, student fee plan). Tokens only. Mobile first. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.stackTight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tabsWrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.triple {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .triple {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pageActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .pageActions {
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .pageActions > * {
+    width: 100%;
+  }
+}
+
+.footerButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+@media (max-width: 639px) {
+  .footerButtons {
+    flex-direction: column-reverse;
+  }
+
+  .footerButtons > * {
+    width: 100%;
+  }
+}
+
+.stickyFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  padding: var(--space-12) 0;
+  background: var(--color-bg-canvas);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+@media (max-width: 639px) {
+  .stickyFooter {
+    flex-direction: column-reverse;
+  }
+
+  .stickyFooter > * {
+    width: 100%;
+  }
+}
+
+/* ---------- table on wide screens, cards on narrow ones ---------- */
+
+.wideTableOnly {
+  display: none;
+}
+
+.wideCardsOnly {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .wideCardsOnly {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .wideTableOnly {
+    display: block;
+  }
+
+  .wideCardsOnly {
+    display: none;
+  }
+}
+
+.itemCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.itemHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.cellName {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dim {
+  opacity: 0.6;
+}
+
+.actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+/* ---------- structure cards ---------- */
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+}
+
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1536px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.structCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.structHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.structTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+}
+
+.totals dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.totals dd {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- builder ---------- */
+
+.classGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .classGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .classGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.amountTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.amountTable th {
+  padding: var(--space-8) var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  background: var(--color-bg-sunken);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.amountTable td {
+  padding: var(--space-8) var(--space-12);
+  vertical-align: top;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.amountTable tbody tr:first-child td {
+  border-top: 0;
+}
+
+.amountInput {
+  min-width: 120px;
+}
+
+.amountCards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.dueGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .dueGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .dueGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.frcBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+}
+
+.splitGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- plan ---------- */
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .kpis {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.kpiLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.kpiValue {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.instalment {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.instalmentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.instalmentTitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lineTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+}
+
+.lineTable th {
+  padding: var(--space-6) var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.lineTable td {
+  padding: var(--space-6) var(--space-8);
+  vertical-align: top;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.lineTable tbody tr:first-child td {
+  border-top: 0;
+}
+
+.right {
+  text-align: right !important;
+}
+
+.tableScroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+/* Fee plan items: a table from 640 up, stacked lines below */
+.planNarrow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.planWide {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .planNarrow {
+    display: none;
+  }
+
+  .planWide {
+    display: block;
+  }
+}
+
+.planLine {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-4) var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.planLine:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.planLineName {
+  font-weight: var(--font-weight-semibold);
+}
+
+.planLineValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- home tiles ---------- */
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .tileGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tileGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-16);
+  color: inherit;
+  text-decoration: none;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.tile:hover {
+  background: var(--color-bg-hover);
+}
+
+.tile:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.tileTitle {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.tileValue {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+/* ---------- misc ---------- */
+
+.fileDrop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.checkRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.pickList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.pickItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-8) var(--space-12);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  background: var(--color-bg-surface);
+  border: 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  cursor: pointer;
+}
+
+.pickItem:first-child {
+  border-top: 0;
+}
+
+.pickItem:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.pickItem:disabled {
+  color: var(--color-disabled-text);
+  background: var(--color-disabled-bg);
+  cursor: not-allowed;
+}
+
+.pickItem:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+/* services (flow 11b) */
+
+.optionRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+  padding: var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 640px) {
+  .optionRow {
+    grid-template-columns: minmax(0, 1fr) 160px auto;
+    border: 0;
+    padding: 0;
+  }
+}
+
+.optionLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.filterRow {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .filterRow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .filterRow {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.previewLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-8) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Trust fee dashboard: facts of one school ---------- */
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.facts dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

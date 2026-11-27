@@ -1,0 +1,66 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.crumb a {
+  color: var(--color-text-secondary);
+}
+
+.title {
+  font-size: var(--font-size-2xl);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.subtitle {
+  color: var(--color-text-secondary);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/* Phone: a breadcrumb link is a tap target, so it gets the 44px minimum; page actions take the full width. */
+@media (max-width: 639px) {
+  .actions {
+    width: 100%;
+  }
+
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    min-width: var(--size-touch);
+    min-height: var(--size-touch);
+  }
+}

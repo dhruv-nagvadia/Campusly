@@ -1,0 +1,273 @@
+/* Flow 15a-3: room lists, door notices and the roster (a18). A sheet is always light, on screen and on paper, like the page it prints. Tokens only. Breakpoints 640 / 1024 / 1536 only. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.toolbarFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .toolbarFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .toolbarFields {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.toolbarButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .toolbarButtons > * {
+    flex: 1 1 100%;
+  }
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.sheets {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+@page seatingSheet {
+  size: A4;
+  margin: 10mm;
+}
+
+/* One A4 page. On screen it keeps the A4 width and shrinks to the screen; its text and lines stay black on white in Dark too. */
+.sheet {
+  --color-text-primary: CanvasText;
+  --color-text-secondary: CanvasText;
+  --color-text-muted: CanvasText;
+  --color-border-default: GrayText;
+  --color-border-strong: CanvasText;
+  page: seatingSheet;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  width: 100%;
+  max-width: 210mm;
+  min-width: 0;
+  padding: var(--space-24);
+  color-scheme: light;
+  color: CanvasText;
+  background: Canvas;
+  border: var(--border-width-1) solid GrayText;
+  border-radius: var(--radius-sm);
+  break-after: page;
+}
+
+.sheet:last-child {
+  break-after: auto;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding-bottom: var(--space-12);
+  border-bottom: var(--border-width-2) solid CanvasText;
+}
+
+.headText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.school {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.line {
+  margin: 0;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-4) var(--space-12);
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.facts dt {
+  font-weight: var(--font-weight-semibold);
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.tableScroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-width-1) solid GrayText;
+  font-size: var(--font-size-sm);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table th {
+  font-weight: var(--font-weight-semibold);
+}
+
+.table tr {
+  break-inside: avoid;
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.draft {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.rosterSitting {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  break-inside: avoid;
+}
+
+.rosterTitle {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- door notice: large type, no names ---------- */
+
+.door {
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+  min-height: 297mm;
+  text-align: center;
+}
+
+.doorSchool {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.doorExam {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.doorWhen {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  overflow-wrap: anywhere;
+}
+
+.doorRoom {
+  margin: 0;
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.doorRanges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .door {
+    min-height: 0;
+  }
+}
+
+@media print {
+  .sheets {
+    display: block;
+  }
+
+  .sheet {
+    max-width: none;
+    border: 0;
+    padding: 0;
+  }
+
+  .door {
+    min-height: 277mm;
+  }
+
+  .tableScroll {
+    overflow: visible;
+  }
+}

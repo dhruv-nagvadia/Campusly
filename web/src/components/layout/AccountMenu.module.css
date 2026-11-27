@@ -1,0 +1,125 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  padding: var(--space-10) var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  text-align: left;
+}
+
+.trigger:hover {
+  background: var(--color-bg-hover);
+}
+
+.collapsed {
+  justify-content: center;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role {
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.menu {
+  position: absolute;
+  bottom: calc(100% + var(--space-8));
+  left: 0;
+  z-index: var(--z-overlay);
+  width: calc(var(--size-sidebar) - var(--space-16));
+  max-height: 70vh;
+  padding: var(--space-8);
+  overflow-y: auto;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8) var(--space-8) var(--space-12);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  font-size: var(--font-size-md);
+}
+
+.head span {
+  color: var(--color-text-secondary);
+}
+
+.section {
+  padding: var(--space-8) 0;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.sectionTitle {
+  padding: var(--space-4) var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+}
+
+.item,
+.workspace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  width: 100%;
+  padding: var(--space-8);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  text-align: left;
+}
+
+.item:hover:not(:disabled),
+.workspace:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.workspace:disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.current {
+  background: var(--color-bg-selected);
+  cursor: default;
+}
+
+.signOut {
+  margin-top: var(--space-4);
+  color: var(--color-danger-text);
+}

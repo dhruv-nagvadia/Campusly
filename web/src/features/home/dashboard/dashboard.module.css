@@ -1,0 +1,279 @@
+/* Principal Home dashboard cards. Tokens only. Mobile first. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.danger {
+  color: var(--color-danger-text);
+}
+
+.headerLink {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+}
+
+.headerLink:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+/* ---------- big number lines ---------- */
+
+.bigLine {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bigLine > span {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+.bigSuccess {
+  color: var(--color-success-text);
+}
+
+/* ---------- approval rows ---------- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li + li {
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-10) 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.row:hover {
+  text-decoration: none;
+}
+
+.row:hover strong {
+  color: var(--color-text-link);
+}
+
+.rowIcon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.rowText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.rowText strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.rowMeta {
+  flex: none;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+}
+
+/* ---------- attendance ---------- */
+
+.alertRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-12);
+  background: var(--color-warning-soft);
+  border-radius: var(--radius-md);
+}
+
+.alertIcon {
+  flex: none;
+  color: var(--color-warning-text);
+}
+
+.alertText {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-warning-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.linkRows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkRows li + li {
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-10);
+  min-height: var(--size-control-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.linkRow:hover {
+  color: var(--color-text-link);
+  text-decoration: none;
+}
+
+.linkRow svg:first-child {
+  color: var(--color-text-secondary);
+}
+
+.linkChevron {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+/* ---------- fee chart ---------- */
+
+.chart {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.axis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: var(--size-chart);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bars {
+  display: grid;
+  flex: 1;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.barCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.barTrack {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: var(--size-chart);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.bar {
+  width: 100%;
+  height: var(--bar, 0%);
+  min-height: var(--border-width-2);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.barToday {
+  background: var(--color-accent-default);
+}
+
+.barLabel {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding-top: var(--space-12);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.totals dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.totals dd {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- states ---------- */
+
+.state {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-12);
+}
+
+.stateDanger {
+  flex: none;
+  color: var(--color-danger-text);
+}
+
+.stateSuccess {
+  flex: none;
+  color: var(--color-success-text);
+}

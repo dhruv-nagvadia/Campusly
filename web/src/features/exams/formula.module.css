@@ -1,0 +1,217 @@
+/* a5 term formula: group chips, term tabs, lines, calculator. Tokens only. Mobile first. */
+
+.chips {
+  display: flex;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0 0 var(--space-4);
+  list-style: none;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-height: var(--size-touch);
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.chip:hover {
+  background: var(--color-bg-hover);
+}
+
+.chipOn {
+  background: var(--color-accent-default);
+  border-color: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+
+.chipOn:hover {
+  background: var(--color-accent-hover);
+}
+
+.chipOff {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+}
+
+.chipName {
+  font-weight: var(--font-weight-semibold);
+}
+
+.chipSub {
+  font-size: var(--font-size-xs);
+}
+
+.tabsWide {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .tabsWide {
+    display: block;
+  }
+
+  .tabsNarrow {
+    display: none;
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+@media (min-width: 1536px) {
+  .layout {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-12);
+  align-items: start;
+  padding: var(--space-12);
+  background: var(--color-bg-canvas);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 640px) {
+  .line {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .line {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr) var(--size-touch);
+  }
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sourceName {
+  font-weight: var(--font-weight-semibold);
+}
+
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+.menuList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  list-style: none;
+}
+
+.menuItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-8) var(--space-12);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  text-align: left;
+}
+
+.menuItem:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.menuItem:disabled {
+  color: var(--color-disabled-text);
+}
+
+.weight {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.weightBad {
+  color: var(--color-danger-text);
+}
+
+.weightGood {
+  color: var(--color-success-text);
+}
+
+.calcRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .calcRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.calcLabel {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.answerBig {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}

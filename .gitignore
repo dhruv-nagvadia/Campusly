@@ -1,0 +1,32 @@
+# Dependencies and build output (every app)
+node_modules/
+dist/
+build/
+coverage/
+.expo/
+
+# iOS
+**/ios/Pods/
+**/ios/build/
+*.xcuserstate
+**/xcuserdata/
+
+# Android
+**/android/.gradle/
+**/android/app/build/
+**/android/build/
+local.properties
+*.hprof
+
+# Secrets and local settings
+.env
+.env.local
+*.local
+.claude/settings.local.json
+
+# OS and logs
+.DS_Store
+*.log
+
+# TypeScript build cache
+*.tsbuildinfo

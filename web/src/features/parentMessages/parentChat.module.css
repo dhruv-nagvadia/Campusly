@@ -1,0 +1,304 @@
+/* Parent Chat of Flow 14a-4 (a18). Tokens only. Phone first: the list or one thread is the page; from 1024 both sit side by side. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: var(--size-content-max);
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.touch {
+  min-height: var(--size-touch);
+}
+
+/* ---------- the two panes ---------- */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.listPane,
+.threadPane {
+  min-width: 0;
+}
+
+.choose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50dvh;
+  padding: var(--space-24);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-lg);
+  text-align: center;
+}
+
+.busy {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+
+/* A phone shows the list or one thread, never both; the title block gives way to the thread's own header. */
+@media (max-width: 1023px) {
+  .hideSmall {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .listPane {
+    max-height: 70dvh;
+    padding-right: var(--space-4);
+    overflow-y: auto;
+  }
+}
+
+/* ---------- list ---------- */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.searchRow {
+  min-width: 0;
+}
+
+.newRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: var(--size-touch);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.row:hover {
+  background: var(--color-bg-hover);
+  text-decoration: none;
+}
+
+.rowUnread {
+  border-color: var(--color-accent-default);
+}
+
+.rowActive {
+  background: var(--color-bg-selected);
+  border-color: var(--color-accent-default);
+}
+
+.rowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.rowName {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.rowTime {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.rowMeta {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.rowPreview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.previewText {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.previewUnread {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.unread {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-24);
+  height: var(--space-24);
+  padding: 0 var(--space-6);
+  background: var(--color-accent-default);
+  border-radius: var(--radius-full);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.rowTags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* ---------- first-use notice ---------- */
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-12);
+  padding: var(--space-16);
+  background: var(--color-info-soft);
+  border: var(--border-width-1) solid var(--color-info-default);
+  border-radius: var(--radius-lg);
+}
+
+.noticeTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--color-info-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.noticeText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.noticeLine {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- thread header ---------- */
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.headText {
+  flex: 1;
+  min-width: 0;
+}
+
+.headName {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.headMeta {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.backLink {
+  flex: none;
+  min-height: var(--size-touch);
+}
+
+@media (min-width: 1024px) {
+  .backLink {
+    display: none;
+  }
+}
+
+/* ---------- New message dialog ---------- */
+
+.dialogForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}

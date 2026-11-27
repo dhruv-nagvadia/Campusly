@@ -1,0 +1,305 @@
+/* Billing screens: plan picker, price summary, Billing page. Tokens only. Mobile first. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .cols {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .sticky {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* ---------- plan cards ---------- */
+
+.plans {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .plans {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-height: var(--size-touch);
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+
+.plan:hover {
+  background: var(--color-bg-hover);
+}
+
+.plan:has(input:checked) {
+  background: var(--color-bg-selected);
+  border-color: var(--color-accent-default);
+}
+
+.plan:has(input:focus-visible) {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: var(--space-2);
+}
+
+.plan:has(input:disabled) {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.planName {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.planPrice {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.perk {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.perk svg {
+  flex: none;
+  margin-top: var(--space-2);
+  color: var(--color-success-default);
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- add-ons and coupon ---------- */
+
+.bare {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.addOn {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.addOnQty {
+  max-width: 10rem;
+}
+
+.couponRow {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+.couponRow > :first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- price summary ---------- */
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-lg);
+}
+
+.summaryRow {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.summaryRow dt {
+  color: var(--color-text-secondary);
+  min-width: 0;
+}
+
+.summaryRow dd {
+  margin: 0;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.discount dd {
+  color: var(--color-success-text);
+}
+
+.summaryTotal {
+  padding-top: var(--space-8);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  font-weight: var(--font-weight-bold);
+}
+
+.summaryTotal dt {
+  color: var(--color-text-primary);
+}
+
+/* ---------- lists: table from tablet up, cards on phones ---------- */
+
+.tableOnly {
+  display: none;
+}
+
+.cardsOnly {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .tableOnly {
+    display: block;
+  }
+
+  .cardsOnly {
+    display: none;
+  }
+}
+
+.rowCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.rowHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+/* ---------- invoice ---------- */
+
+.invoice {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.lineList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineList li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.pageActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+/* A school name link in a list: a full tap target on a phone, plain text size from tablet up. */
+.rowLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--size-touch);
+}
+
+@media (min-width: 640px) {
+  .rowLink {
+    min-height: 0;
+  }
+}

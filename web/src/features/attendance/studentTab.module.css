@@ -1,0 +1,365 @@
+/* Student Attendance tab (Flow 13b, screen B7). Tokens only. Mobile first: letters only in the month grid on phones, letter and word from 640. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.busy {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.small {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- header ---------- */
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.headTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+}
+
+.headLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.percent {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+/* ---------- counts ---------- */
+
+.counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .counts {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-sunken);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.countLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.countValue {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.miss {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.missText {
+  margin: 0;
+  font-size: var(--font-size-base);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- leave, follow-up, explained days ---------- */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lineItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .lineItem {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+}
+
+.lineText {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-base);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- month navigation and legend ---------- */
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.monthTitle {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-20);
+  height: var(--space-20);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+
+/* ---------- month grid ---------- */
+
+.gridScroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.weekday {
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.cell {
+  min-width: 0;
+  padding: 0;
+  vertical-align: top;
+  border-right: var(--border-width-1) solid var(--color-border-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.cellEmpty {
+  background: var(--color-bg-canvas);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: var(--space-64);
+  padding: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    align-items: flex-start;
+    min-height: calc(var(--space-64) + var(--space-16));
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+a.inner:hover {
+  background: var(--color-bg-hover);
+}
+
+a.inner:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: calc(var(--border-width-2) * -1);
+}
+
+.dayNum {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.letter {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.word {
+  display: none;
+  min-width: 0;
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.short {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .word {
+    display: block;
+  }
+
+  .short {
+    display: none;
+  }
+}
+
+.stateP {
+  color: var(--color-success-text);
+}
+
+.stateA {
+  color: var(--color-danger-text);
+  background: var(--color-danger-soft);
+}
+
+.stateL,
+.stateH {
+  color: var(--color-warning-text);
+  background: var(--color-warning-soft);
+}
+
+.stateLV {
+  color: var(--color-info-text);
+  background: var(--color-info-soft);
+}
+
+.stateUnmarked {
+  color: var(--color-text-secondary);
+}
+
+.stateHoliday {
+  color: var(--color-accent-text);
+  background: var(--color-accent-soft);
+}
+
+.stateOff {
+  color: var(--color-text-muted);
+  background: var(--color-bg-sunken);
+}
+
+.stateNone {
+  color: var(--color-text-muted);
+}
+
+/* The legend swatches reuse the same state colours. */
+.swatch.stateP,
+.swatch.stateUnmarked {
+  background: var(--color-bg-surface);
+}
+
+/* ---------- holidays ---------- */
+
+.holidays {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-md);
+}
+
+/* ---------- by month ---------- */
+
+.num {
+  font-variant-numeric: tabular-nums;
+}

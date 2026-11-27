@@ -1,0 +1,25 @@
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-16);
+  border-bottom: 1px solid var(--color-border-default);
+  overflow-x: auto;
+}
+
+.link {
+  padding: var(--space-8) var(--space-16);
+  border-bottom: 2px solid transparent;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--color-text-primary);
+}
+
+.active {
+  border-bottom-color: var(--color-accent-default);
+  color: var(--color-text-primary);
+}

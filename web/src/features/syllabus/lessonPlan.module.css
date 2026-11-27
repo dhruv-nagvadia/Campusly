@@ -1,0 +1,320 @@
+/* My lesson plan, the Versions drawer and the c7 and Home links (Flow 14c-3, screens c11, c7, c15). Tokens only. Mobile first. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.stack,
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Phone: every button on these screens is a 44 px tap target. */
+@media (max-width: 639px) {
+  .touchBtn.touchBtn,
+  .copyBtn.copyBtn,
+  .draftBtn.draftBtn,
+  .submitBtn.submitBtn {
+    height: var(--size-touch);
+  }
+}
+
+/* ---------- week switcher ---------- */
+
+.weekRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.weekSelect {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* The arrows are for wider screens; a phone uses the select. */
+.weekArrow {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .weekRow {
+    max-width: var(--size-modal-md);
+  }
+
+  .weekArrow {
+    display: inline-flex;
+  }
+}
+
+.weekHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.weekTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- blocks ---------- */
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  margin: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.legend {
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.noClass {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+/* ---------- action row ---------- */
+
+/* Phone: stuck to the bottom of the screen, Copy and Save draft side by side, Submit full width under them. */
+.actions {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  padding: var(--space-12) 0;
+  background: var(--color-bg-canvas);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.submitBtn {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 640px) {
+  .actions {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0;
+    background: none;
+    border-top: 0;
+  }
+
+  .copyBtn {
+    margin-right: auto;
+  }
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.footerButtons {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.footerButtons > button {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .footerButtons {
+    flex-direction: row;
+    justify-content: flex-end;
+    width: auto;
+  }
+
+  .footerButtons > button {
+    width: auto;
+  }
+}
+
+/* ---------- Versions drawer ---------- */
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.historyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.historyText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.remark {
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.versionLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versionLine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding-top: var(--space-8);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.versionFacts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--font-size-md);
+}
+
+.versionFacts dt {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.versionFacts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- c7 banner and Home card ---------- */
+
+.linkLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.homeStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.cardLink {
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}

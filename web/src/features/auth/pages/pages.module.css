@@ -1,0 +1,173 @@
+/* Layout pieces shared by the Flow 1 pages. Colours, sizes and spacing come from tokens only. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+}
+
+.center {
+  text-align: center;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  width: 100%;
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.option:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.option:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.option[aria-busy='true'] {
+  border-color: var(--color-accent-default);
+  background: var(--color-bg-selected);
+}
+
+.optionText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.optionTitle {
+  font-weight: var(--font-weight-semibold);
+}
+
+.optionSub {
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+}
+
+.option:disabled .optionSub {
+  color: var(--color-disabled-text);
+}
+
+.optionAside {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-muted);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-height: 320px;
+  overflow-y: auto;
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-sunken);
+}
+
+.sections h2 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-base);
+}
+
+.sections p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  font-size: var(--font-size-md);
+  color: var(--color-text-secondary);
+}
+
+.consentList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.consentItem {
+  padding: var(--space-12) 0;
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.consentItem:last-child {
+  border-bottom: 0;
+}
+
+.mono {
+  font-family: var(--font-family-mono);
+}
+
+.codes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-sunken);
+  font-family: var(--font-family-mono);
+  list-style: none;
+}
+
+.qr {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 176px;
+  height: 176px;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-sunken);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.secret {
+  padding: var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-sunken);
+  font-family: var(--font-family-mono);
+  letter-spacing: 0.04em;
+  text-align: center;
+}

@@ -1,0 +1,241 @@
+/* Flow 15c-1: c1 class board (table from 640, cards below), its actions and the print summary. Tokens only. Mobile first; breakpoints 640 / 1024 / 1536 only. */
+
+.pickRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .pickRow {
+    grid-template-columns: minmax(0, 28rem);
+  }
+}
+
+.tableWrap {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.cards {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 639px) {
+  .tableWrap {
+    display: none;
+  }
+
+  .cards {
+    display: flex;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-surface);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+/* A class is a tbody: its figures row, then its actions row, then the same pair for each open division. */
+.classBody > tr:last-child > td,
+.classBody > tr:last-child > th {
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.classBody:last-child > tr:last-child > td {
+  border-bottom: 0;
+}
+
+.divRow th,
+.divRow td,
+.divActions td {
+  background: var(--color-bg-sunken);
+}
+
+.nameCell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.divName {
+  padding-left: var(--space-24);
+  font-weight: var(--font-weight-semibold);
+}
+
+.expand {
+  flex: none;
+}
+
+.className {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.actionsRow td {
+  padding-top: 0;
+}
+
+.actionsCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+  min-width: 0;
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.notes p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .buttons {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .buttons > * {
+    width: 100%;
+  }
+}
+
+/* ---------- cards (phone) ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.cardDivision {
+  background: var(--color-bg-sunken);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.figure dt {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.figure dd {
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+}
+
+.divisionCards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- print summary (hidden on screen) ---------- */
+
+.printTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.printTable th,
+.printTable td {
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+}
+
+.printNum {
+  text-align: right !important;
+}
+
+.printHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.printTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}

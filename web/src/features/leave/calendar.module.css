@@ -1,0 +1,356 @@
+/* Leave calendar (Flow 13a, screen 5). Tokens only. Mobile first: a list by date on phones, a month grid from 640. */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+}
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.monthTitle {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-xl);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .monthTitle {
+    min-width: calc(var(--space-64) * 3);
+    flex: 0 1 auto;
+  }
+}
+
+.filter {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .filter {
+    width: var(--size-modal-sm);
+    max-width: 100%;
+  }
+}
+
+.busy {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.swatch {
+  display: inline-block;
+  width: var(--space-16);
+  height: var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.swatchOff {
+  background: var(--color-bg-sunken);
+}
+
+.swatchHoliday {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-default);
+}
+
+.swatchAway {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-default);
+}
+
+.swatchPending {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--color-accent-default);
+}
+
+.swatchToday {
+  background: var(--color-bg-surface);
+  border-width: var(--border-width-2);
+  border-color: var(--color-accent-default);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+/* ---------- grid (tablet and up) ---------- */
+
+.gridOnly {
+  display: none;
+}
+
+.listOnly {
+  display: block;
+}
+
+@media (min-width: 640px) {
+  .gridOnly {
+    display: block;
+  }
+
+  .listOnly {
+    display: none;
+  }
+}
+
+.gridScroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.weekday {
+  padding: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.cell {
+  min-width: 0;
+  height: calc(var(--space-64) + var(--space-48));
+  padding: var(--space-6);
+  vertical-align: top;
+  border-right: var(--border-width-1) solid var(--color-border-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  overflow: hidden;
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.cellEmpty {
+  background: var(--color-bg-canvas);
+}
+
+.cellOff {
+  background: var(--color-bg-sunken);
+}
+
+.cellHoliday {
+  background: var(--color-danger-soft);
+}
+
+.cellToday .dayNum {
+  color: var(--color-text-on-accent);
+  background: var(--color-accent-default);
+  border-radius: var(--radius-full);
+}
+
+.dayHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+  margin-bottom: var(--space-4);
+}
+
+.dayNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  min-width: var(--space-24);
+  height: var(--space-24);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.offLabel {
+  min-width: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.cellHoliday .offLabel {
+  color: var(--color-danger-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chipList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--space-2) var(--space-6);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  background: var(--color-accent-soft);
+  border: var(--border-width-1) solid var(--color-accent-default);
+  border-radius: var(--radius-sm);
+}
+
+.chipPending {
+  background: transparent;
+  border-style: dashed;
+}
+
+.chipName {
+  overflow: hidden;
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipMeta {
+  overflow-wrap: anywhere;
+}
+
+.more {
+  min-height: var(--size-touch);
+  padding: 0 var(--space-4);
+  color: var(--color-text-link);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+}
+
+.more:hover {
+  text-decoration: underline;
+}
+
+/* ---------- list by date (phone) ---------- */
+
+.agenda {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agendaDay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.agendaDay:first-child {
+  border-top: 0;
+}
+
+.agendaHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.people {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-width-1) solid var(--color-accent-default);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+}
+
+.personPending {
+  background: transparent;
+  border-style: dashed;
+}
+
+.personName {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.personMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+/* ---------- more-on-a-date modal ---------- */
+
+.modalList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  max-height: 50vh;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}

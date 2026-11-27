@@ -1,0 +1,45 @@
+.list {
+  display: flex;
+  gap: var(--space-4);
+  /* The baseline is a background line, not a border, so the selected tab's underline sits on it without a negative margin
+     (a negative margin made the list 2px taller inside and showed a vertical scrollbar). */
+  background: linear-gradient(var(--color-border-default), var(--color-border-default)) bottom / 100% var(--border-width-1) no-repeat;
+  overflow-x: auto;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-control-md);
+  padding: 0 var(--space-16);
+  background: transparent;
+  border: 0;
+  border-bottom: var(--border-width-2) solid transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.tab:hover {
+  color: var(--color-text-primary);
+}
+
+.selected {
+  color: var(--color-accent-text);
+  border-bottom-color: var(--color-accent-default);
+}
+
+.count {
+  padding: 0 var(--space-6);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+}
+
+@media (max-width: 639px) {
+  .tab {
+    height: var(--size-touch);
+  }
+}

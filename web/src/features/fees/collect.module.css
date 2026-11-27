@@ -1,0 +1,492 @@
+/* Flow 12a, screen 2 (Collect fees). Tokens only. Mobile first: one column, the money summary last; side by side from 1024. */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: var(--space-24);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--space-16);
+  }
+}
+
+.main,
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+/* a bar that follows the screen on phone and tablet, so the total is always in reach */
+.miniBar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 1024px) {
+  .miniBar {
+    display: none;
+  }
+}
+
+.miniText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.miniTotal {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- find ---------- */
+
+.hit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-4);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.hitDue {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ---------- dues header and quick pickers ---------- */
+
+.quick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .quick {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.quickButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.covers {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+/* ---------- lines: a table when the list is 640 wide or more, cards when it is narrower (measured, see CollectLines) ---------- */
+
+.linesBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.child {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.childTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+}
+
+.groupBalance {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.headCell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  overflow-wrap: anywhere;
+}
+
+.payCell {
+  min-width: 140px;
+}
+
+.lineCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.lineCardOn {
+  border-color: var(--color-border-focus);
+}
+
+.lineCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.cardValues {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-12);
+  margin: 0;
+}
+
+.cardValues dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.cardValues dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- family ---------- */
+
+.family {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.familyRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+  min-height: var(--size-touch);
+}
+
+/* ---------- take the money ---------- */
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.row dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.row dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.rowTotal {
+  padding-top: var(--space-8);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.rowTotal dt,
+.rowTotal dd {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.previewText {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.chequeFields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .buttons {
+    flex-direction: column-reverse;
+  }
+
+  .buttons > * {
+    width: 100%;
+  }
+}
+
+/* ---------- redesign: student line, mode tiles, calculation box ---------- */
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.ident {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-lg);
+}
+
+.identText {
+  display: flex;
+  flex: 1 1 12rem;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.identName {
+  font-size: var(--font-size-lg);
+}
+
+.identDue {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  margin: 0;
+  text-align: right;
+}
+
+.identDue dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.identDue dd {
+  margin: 0;
+}
+
+.identDue dd:first-of-type {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+}
+
+.modes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modesLegend {
+  padding: 0;
+  margin-bottom: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.modeGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+}
+
+.mode {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-touch);
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.mode:hover {
+  border-color: var(--color-border-strong);
+}
+
+.modeOn,
+.modeOn:hover {
+  background: var(--color-bg-selected);
+  border-color: var(--color-accent-default);
+  color: var(--color-nav-selected-text);
+}
+
+.mode:has(.modeInput:focus-visible) {
+  box-shadow: var(--shadow-focus);
+}
+
+.modeInput {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.modeError {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-sm);
+}
+
+.calc {
+  padding: var(--space-16);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-lg);
+}
+
+.calc .rowTotal dd {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.payButtons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.stamp {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  text-align: center;
+}
+
+/* The dues table shares the row with the money card: tighter cells so every column fits, fee names on one line. */
+.linesTable :global(th),
+.linesTable :global(td) {
+  padding-inline: var(--space-8);
+}
+
+.linesTable :global(th):first-child,
+.linesTable :global(td):first-child {
+  padding-inline-start: var(--space-12);
+}
+
+.linesTable .headCell strong {
+  white-space: nowrap;
+}
+
+.linesTable .payCell {
+  width: 112px;
+  min-width: 0;
+}
+
+.linesTable .payCell :global(input) {
+  min-width: 0;
+}
+
+.identActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .identDue {
+    align-items: flex-start;
+    width: 100%;
+    text-align: left;
+  }
+}

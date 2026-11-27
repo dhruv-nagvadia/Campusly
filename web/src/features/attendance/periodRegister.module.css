@@ -1,0 +1,50 @@
+/* Flow 13f, screen F3: the register of one period. The roll list, status buttons and submit bar reuse register.module.css. Tokens only. */
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.stepper > * {
+  flex: 1 1 auto;
+}
+
+@media (min-width: 640px) {
+  .stepper > * {
+    flex: 0 0 auto;
+  }
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.facts strong {
+  color: var(--color-text-primary);
+}
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leaveLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}

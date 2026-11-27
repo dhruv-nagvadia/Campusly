@@ -1,0 +1,597 @@
+/* Flow 15b-1: b1 progress board, b3 my marks entry, b7 class view and the Home cards. Tokens only. Mobile first; breakpoints 640 / 1024 / 1536 only. */
+
+.actions {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+.actionsOpen {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.actionsOpen > * {
+  width: 100%;
+}
+
+.actionsToggle {
+  display: block;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .actions {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .actionsOpen {
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+  }
+
+  .actionsOpen > * {
+    width: auto;
+  }
+
+  .actionsToggle {
+    display: none;
+  }
+}
+
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+@media (max-width: 639px) {
+  .menu {
+    display: block;
+    width: 100%;
+  }
+
+  .menu > button {
+    width: 100%;
+  }
+}
+
+.menuList {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 100%;
+  margin: var(--space-4) 0 0;
+  padding: var(--space-4);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  list-style: none;
+}
+
+.menuItem {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-8) var(--space-12);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.menuItem:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.menuItem:disabled {
+  color: var(--color-disabled-text);
+}
+
+.menuItem:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: -2px;
+}
+
+/* The exam picker and the status strip. */
+.pickRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  align-items: end;
+}
+
+@media (min-width: 640px) {
+  .pickRow {
+    grid-template-columns: minmax(0, var(--size-modal-md)) minmax(0, 1fr);
+  }
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+/* Count cards: two by two on a phone, four across from 640. */
+.cards4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .cards4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+}
+
+button.count:hover {
+  background: var(--color-bg-hover);
+}
+
+button.count:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.countOn {
+  background: var(--color-accent-default);
+  border-color: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+
+button.countOn:hover {
+  background: var(--color-accent-hover);
+}
+
+.countNumber {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.countLabel {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Class buttons: one row that scrolls sideways inside itself. */
+.classRow {
+  display: flex;
+  gap: var(--space-8);
+  max-width: 100%;
+  padding-bottom: var(--space-4);
+  overflow-x: auto;
+}
+
+.classButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--size-touch);
+  padding: var(--space-6) var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+}
+
+.classButton:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.classButton:disabled {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-border-default);
+  color: var(--color-disabled-text);
+}
+
+.classButton:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.classOn,
+.classOn:hover:not(:disabled) {
+  background: var(--color-accent-default);
+  border-color: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+
+.classDetail {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.classWarn {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-warning-text);
+}
+
+.classOn .classWarn {
+  color: var(--color-text-on-accent);
+}
+
+/* The sheet table and cards. */
+.cellStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.sheetName {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.sheetCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .sheetCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The cards are for phone and tablet; the table takes over from 1024. */
+@media (min-width: 1024px) {
+  .sheetCards {
+    display: none;
+  }
+}
+
+.sheetCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+/* b3: one section per exam. */
+.examSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.examHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.examTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.examFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-12);
+}
+
+.mineList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .mineList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .mineList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+}
+
+.mineRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 1024px) {
+  .mineRow {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+.mineAction {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .mineAction > a,
+  .mineAction > button {
+    width: 100%;
+  }
+}
+
+.divisionCards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .divisionCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* b7: the student-wise grid. */
+.classScroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.classTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-md);
+}
+
+.classTable th,
+.classTable td {
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.classTable thead th {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  vertical-align: bottom;
+}
+
+.stickyRoll {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: var(--size-touch);
+}
+
+.stickyName {
+  position: sticky;
+  left: var(--size-touch);
+  z-index: 1;
+  min-width: calc(var(--size-touch) * 3);
+  border-right: var(--border-width-1) solid var(--color-border-default);
+  text-align: left !important;
+  overflow-wrap: anywhere;
+}
+
+.leftRow th,
+.leftRow td {
+  background: var(--color-bg-sunken) !important;
+  color: var(--color-text-muted);
+}
+
+.subjectHead {
+  min-width: calc(var(--size-touch) * 2);
+}
+
+.subHead {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.markMain {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.markSmall {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.studentCards {
+  display: none;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* On a phone (below 640) the grid becomes one card per student with a chip per subject. */
+@media (max-width: 639px) {
+  .classScroll {
+    display: none;
+  }
+
+  .studentCards {
+    display: flex;
+  }
+}
+
+.studentCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.studentCardLeft {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-muted);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+/* b14: Home cards. */
+.homeLink {
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
+}
+
+.homeLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.homeLines p {
+  margin: 0;
+}
+
+/* Print: the A4 pending list and the student-wise page (landscape). */
+.printTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.printTable th,
+.printTable td {
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+}
+
+.printNum {
+  text-align: right !important;
+}
+
+@page marksland {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  .landscape {
+    page: marksland;
+  }
+}

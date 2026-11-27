@@ -1,0 +1,423 @@
+.shell {
+  display: grid;
+  grid-template-columns: var(--size-sidebar) minmax(0, 1fr);
+  height: 100%;
+  background: var(--color-bg-canvas);
+}
+
+.shell.collapsed {
+  grid-template-columns: var(--size-sidebar-collapsed) minmax(0, 1fr);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--color-bg-sidebar);
+  border-right: var(--border-width-1) solid var(--color-border-default);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: var(--size-topbar);
+  padding: 0 var(--space-20);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.collapsed .brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.nav {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-12);
+  overflow-y: auto;
+}
+
+.group {
+  margin-bottom: var(--space-4);
+}
+
+.groupHeading {
+  margin: 0;
+}
+
+.groupLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--size-control-sm);
+  padding: 0 var(--space-12);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-align: left;
+  text-transform: uppercase;
+}
+
+.groupLabel:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.groupLabel:disabled {
+  cursor: default;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-muted);
+  transform: rotate(-90deg);
+  transition: transform var(--duration-fast);
+}
+
+.chevronOpen {
+  transform: none;
+}
+
+.list[hidden] {
+  display: none;
+}
+
+.searchWrap {
+  padding: var(--space-12) var(--space-12) 0;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-8) 0 var(--space-12);
+  background: var(--color-bg-canvas);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  cursor: text;
+}
+
+.search:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.kbd {
+  flex: none;
+  padding: 0 var(--space-6);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-xs);
+}
+
+.noMatch {
+  padding: var(--space-8) var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  height: var(--size-control-sm);
+  padding: 0 var(--space-12);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast),
+    color var(--duration-fast);
+}
+
+.collapsed .link {
+  justify-content: center;
+  padding: 0;
+}
+
+.link:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.link.active {
+  background: var(--color-bg-selected);
+  color: var(--color-nav-selected-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.link.active .icon {
+  color: var(--color-nav-selected-text);
+}
+
+.planned:not(.active) {
+  color: var(--color-text-muted);
+}
+
+.icon {
+  flex: none;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer {
+  padding: var(--space-8);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  flex: none;
+  height: var(--size-topbar);
+  padding: 0 var(--space-24);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.context {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contextIcon {
+  flex: none;
+  color: var(--color-text-muted);
+}
+
+.contextOrg {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contextSep {
+  color: var(--color-text-muted);
+}
+
+.contextSchool {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  text-overflow: ellipsis;
+}
+
+/* Phone and tablet: only the school name fits next to the menu button. */
+@media (max-width: 1023px) {
+  .contextOrg,
+  .contextSep {
+    display: none;
+  }
+}
+
+.spacer {
+  flex: 1;
+}
+
+.menuButton {
+  display: none;
+}
+
+.content {
+  position: relative; /* keeps sr-only and other absolute children inside this scroller, so the page never gets a second scrollbar */
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-24);
+  overflow-y: auto;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  max-width: var(--size-content-max);
+  margin: 0 auto;
+}
+
+.scrim {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .shell,
+  .shell.collapsed {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: var(--z-overlay);
+    width: var(--size-sidebar);
+    transform: translateX(-100%);
+    transition: transform var(--duration-base);
+  }
+
+  .sidebar.open {
+    transform: none;
+  }
+
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-overlay) - 1);
+    display: block;
+    background: var(--color-bg-scrim);
+    border: 0;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .link {
+    height: var(--size-touch);
+  }
+
+  .collapseButton {
+    display: none;
+  }
+
+  .topbar,
+  .content {
+    padding-left: var(--space-16);
+    padding-right: var(--space-16);
+  }
+}
+
+/* ---------- setup marks (Flow 8): "N of 10", next, locked ---------- */
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.markUrgent,
+.active .markUrgent {
+  background: var(--color-danger-default);
+  color: var(--color-text-on-accent);
+}
+
+.active .mark:not(.markUrgent) {
+  background: var(--color-bg-surface);
+  color: var(--color-nav-selected-text);
+}
+
+.soon {
+  margin-left: auto;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-sunken);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.active .soon {
+  background: var(--color-bg-surface);
+  color: var(--color-nav-selected-text);
+}
+
+.lockMark {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+.active .lockMark {
+  color: var(--color-nav-selected-text);
+}
+
+/* Print: no menu, no top bar, the content runs over as many pages as it needs. */
+@media print {
+  .shell {
+    display: block;
+    height: auto;
+    background: var(--color-bg-surface);
+  }
+
+  .sidebar,
+  .topbar,
+  .scrim {
+    display: none;
+  }
+
+  .main {
+    display: block;
+  }
+
+  .content {
+    padding: 0;
+    overflow: visible;
+  }
+
+  .inner {
+    max-width: none;
+  }
+}

@@ -1,0 +1,320 @@
+/* Shared chat thread parts of Flow 14a-4 (parent a18, teacher a19). Tokens only. Phone first: the page scrolls and the box sticks to the bottom;
+   from 1024 the thread is a panel with its own scrolling message area. */
+
+.thread {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.threadHead {
+  padding: var(--space-12) var(--space-16);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.scroller {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-16);
+}
+
+.older {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-24) var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  text-align: center;
+}
+
+/* ---------- messages ---------- */
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.dayHeading {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dayHeading > span {
+  padding: var(--space-2) var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-full);
+}
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.messageItem {
+  display: flex;
+  min-width: 0;
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 85%;
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.theirs {
+  background: var(--color-bg-surface);
+}
+
+.mine {
+  margin-left: auto;
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-default);
+}
+
+.held {
+  border-style: dashed;
+}
+
+.failed {
+  border-color: var(--color-danger-default);
+  background: var(--color-danger-soft);
+}
+
+.bubbleHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.bubbleName {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.text {
+  margin: 0;
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bubbleFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.tick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.tickRead {
+  color: var(--color-accent-text);
+}
+
+.tickFailed {
+  color: var(--color-danger-text);
+}
+
+.heldLine {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.failedLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-danger-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* A quiet text button must still be a 44 px tap target. */
+.reportButton {
+  min-height: var(--size-touch);
+}
+
+.end {
+  height: var(--space-2);
+}
+
+/* "Latest" button: a sticky box of no height, so showing it never moves the messages. */
+.jump {
+  position: sticky;
+  bottom: var(--space-8);
+  z-index: var(--z-sticky);
+  display: flex;
+  justify-content: center;
+  height: 0;
+  overflow: visible;
+}
+
+.jumpButton {
+  position: absolute;
+  bottom: 0;
+}
+
+/* ---------- the box ---------- */
+
+.foot {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.composerFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.counter {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.counterOver {
+  color: var(--color-danger-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.reason {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin: 0;
+  padding: var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+}
+
+.reasonLine {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-8);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.reasonIcon {
+  flex: none;
+  margin-top: var(--space-2);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- report dialog ---------- */
+
+.reportBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.reportQuote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+}
+
+.quoteText {
+  font-size: var(--font-size-base);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .bubble {
+    max-width: 75%;
+  }
+}
+
+/* From 1024 the thread is a panel: the message area scrolls inside it and the box stays under it. The page may set --chat-panel-height. */
+@media (min-width: 1024px) {
+  .thread {
+    height: var(--chat-panel-height, 70dvh);
+    min-height: 0;
+  }
+
+  .scroller {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .foot {
+    position: static;
+  }
+}

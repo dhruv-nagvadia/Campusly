@@ -1,0 +1,165 @@
+/* The phone app: top bar, scrolling page, bottom tabs. Fills the screen of a phone, or the frame of PhoneStage. */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--color-bg-canvas);
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-12);
+  min-height: var(--size-topbar);
+  padding: var(--space-8) var(--space-16);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.brand {
+  display: inline-flex;
+  flex: none;
+}
+
+.back {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--size-touch);
+  height: var(--size-touch);
+  margin-left: calc(var(--space-8) * -1);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-full);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.back:hover {
+  background: var(--color-bg-hover);
+}
+
+.back:focus-visible,
+.me:focus-visible,
+.tab:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+.title {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  line-height: var(--line-height-tight);
+}
+
+.appName {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}
+
+.place {
+  overflow: hidden;
+  font-size: var(--font-size-md);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.me {
+  display: inline-flex;
+  flex: none;
+  border-radius: var(--radius-full);
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-16);
+  overflow-y: auto;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.tabs {
+  display: grid;
+  flex: none;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  min-height: var(--size-tabbar);
+  padding: var(--space-4) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom));
+  background: var(--color-bg-surface);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.tab:hover {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.tabOn,
+.tabOn:hover {
+  color: var(--color-nav-selected-text);
+}
+
+.tabOn .tabIcon {
+  background: var(--color-bg-selected);
+}
+
+.tabIcon {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: var(--space-48);
+  height: var(--space-32);
+  border-radius: var(--radius-full);
+}
+
+.tabLabel {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.count {
+  position: absolute;
+  top: calc(var(--space-4) * -1);
+  right: var(--space-2);
+  min-width: var(--space-20);
+  padding: 0 var(--space-4);
+  background: var(--color-danger-default);
+  border: var(--border-width-2) solid var(--color-bg-surface);
+  border-radius: var(--radius-full);
+  color: var(--color-text-on-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-align: center;
+}

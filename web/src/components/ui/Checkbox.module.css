@@ -1,0 +1,58 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-10);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.box {
+  flex: none;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  margin: 0;
+  accent-color: var(--color-accent-default);
+  cursor: pointer;
+}
+
+/* Phone: the whole row is the tap target. */
+@media (max-width: 639px) {
+  .row {
+    min-height: var(--size-touch);
+    align-items: center;
+  }
+}
+
+.disabled {
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.helper,
+.error {
+  margin-left: calc(var(--size-icon-md) + var(--space-10));
+  font-size: var(--font-size-sm);
+}
+
+.helper {
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-danger-text);
+}
+
+/* Phone: the whole row is the tap target. */
+@media (max-width: 639px) {
+  .row {
+    min-height: var(--size-touch);
+    align-items: center;
+  }
+}

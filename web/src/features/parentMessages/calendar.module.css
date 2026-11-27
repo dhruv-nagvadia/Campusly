@@ -1,0 +1,577 @@
+/* Parent calendar of Flow 14a-3 (screen a17): month bar, month grid, list of dates, day sheet. Tokens only. Phone first: 640 / 1024 / 1536. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: var(--size-content-max);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.busy {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.struck {
+  text-decoration: line-through;
+}
+
+/* ---------- child line and month bar ---------- */
+
+.childLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-8);
+  margin: 0;
+}
+
+.childName {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+}
+
+.barMonth {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.monthTitle {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.barTools {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-8) var(--space-12);
+}
+
+.typeSelect {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.summaryChanged {
+  color: var(--color-warning-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- coming up strip ---------- */
+
+.upcoming {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.upcomingRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-12);
+  min-width: 0;
+}
+
+.upcomingDate {
+  flex: none;
+  min-width: var(--space-64);
+  font-weight: var(--font-weight-semibold);
+}
+
+.upcomingTitle {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- month grid ---------- */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--border-width-1);
+  background: var(--color-border-default);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.weekRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--border-width-1);
+  background: var(--color-border-default);
+}
+
+.weekday {
+  padding: var(--space-6) 0;
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+  background: var(--color-bg-surface);
+}
+
+.cellBlank {
+  background: var(--color-bg-sunken);
+}
+
+.cellButton {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--space-64);
+  padding: var(--space-4) var(--space-2);
+  background: transparent;
+  border: 0;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cellButton:hover {
+  background: var(--color-bg-hover);
+}
+
+.cellToday .cellButton {
+  outline: var(--border-width-2) solid var(--color-accent-default);
+  outline-offset: calc(var(--border-width-2) * -1);
+}
+
+.cellButton:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: calc(var(--border-width-2) * -1);
+}
+
+/* A closed day is named and hatched, never only coloured. */
+.cellClosed {
+  background: repeating-linear-gradient(135deg, var(--color-bg-sunken) 0, var(--color-bg-sunken) var(--space-4), var(--color-bg-surface) var(--space-4), var(--color-bg-surface) var(--space-8));
+}
+
+.cellOutside {
+  opacity: 0.45;
+}
+
+.cellOutside .cellButton {
+  cursor: default;
+}
+
+.dayNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-24);
+  height: var(--space-24);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cellToday .dayNumber {
+  background: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+
+
+.closedWord {
+  max-width: 100%;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.fromTablet {
+  display: none;
+}
+
+.dot {
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-default);
+}
+
+.chips {
+  display: none;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-sunken);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+  text-align: left;
+}
+
+.chipHoliday {
+  background: var(--color-success-soft);
+  color: var(--color-success-text);
+}
+
+.chipExam {
+  background: var(--color-warning-soft);
+  color: var(--color-warning-text);
+}
+
+.chipPtm {
+  background: var(--color-info-soft);
+  color: var(--color-info-text);
+}
+
+.chipEvent {
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+}
+
+.chipActivity {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-primary);
+}
+
+.chipDeadline {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.chipCancelled {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+}
+
+.chipIcon {
+  flex: none;
+}
+
+.chipText {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chipTag {
+  display: none;
+  flex: none;
+  font-weight: var(--font-weight-semibold);
+}
+
+.chipSecond {
+  display: none;
+}
+
+.more {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+}
+
+.moreDesktop {
+  display: none;
+}
+
+/* ---------- list of dates ---------- */
+
+.dateList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dateGroup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.dateHeading {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dateButton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-touch);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.dateButton:hover {
+  color: var(--color-accent-text);
+}
+
+.dateClosed {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+}
+
+.todayWord {
+  color: var(--color-accent-text);
+  font-size: var(--font-size-sm);
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-16);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+}
+
+.cardCancelled {
+  background: var(--color-bg-sunken);
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  overflow-wrap: anywhere;
+}
+
+.cardMeta {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.cardNote {
+  margin: 0;
+  font-size: var(--font-size-base);
+  overflow-wrap: anywhere;
+}
+
+.forLabel {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.changeText {
+  margin: 0;
+  color: var(--color-warning-text);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.cardLinked {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .cardActions > * {
+    width: 100%;
+  }
+}
+
+@media (min-width: 640px) {
+  .page {
+    gap: var(--space-32);
+  }
+
+  .barTools {
+    flex: 0 1 auto;
+    margin-left: auto;
+  }
+
+  .typeSelect {
+    flex: 0 0 auto;
+    min-width: calc(var(--space-64) * 3);
+  }
+
+  .barMonth {
+    flex: 0 1 auto;
+    min-width: calc(var(--space-64) * 5);
+  }
+
+  .cellButton {
+    align-items: stretch;
+    gap: var(--space-4);
+    min-height: calc(var(--space-64) + var(--space-32));
+    padding: var(--space-6);
+    text-align: left;
+  }
+
+  .dayNumber {
+    align-self: flex-start;
+  }
+
+  .onlyPhone {
+    display: none;
+  }
+
+  .fromTablet {
+    display: block;
+  }
+
+  .dot {
+    display: none;
+  }
+
+  .chips {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .cardHead {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8) var(--space-12);
+  }
+
+  .cardHead > :first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .upcoming {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-24);
+  }
+}
+
+@media (min-width: 1024px) {
+  .cellButton {
+    min-height: calc(var(--space-64) + var(--space-48));
+  }
+
+  .chipSecond {
+    display: flex;
+  }
+
+  .chipTag {
+    display: inline;
+  }
+
+  .moreTablet {
+    display: none;
+  }
+
+  .moreDesktop {
+    display: inline;
+  }
+}

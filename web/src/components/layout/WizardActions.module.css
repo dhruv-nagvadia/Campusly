@@ -1,0 +1,17 @@
+/* Back, Save draft and Next row at the bottom of every wizard page. */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-top: var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.actionsEnd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}

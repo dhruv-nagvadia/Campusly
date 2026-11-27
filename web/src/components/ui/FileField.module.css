@@ -1,0 +1,57 @@
+.drop,
+.chosen {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  min-height: var(--size-control-lg);
+  padding: var(--space-8) var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-base);
+}
+
+.drop {
+  justify-content: center;
+  cursor: pointer;
+}
+
+.drop:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.drop:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.chosen {
+  border-style: solid;
+}
+
+.invalid {
+  border-color: var(--color-danger-default);
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.size {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+@media (max-width: 639px) {
+  .drop,
+  .chosen {
+    min-height: var(--size-touch);
+  }
+}

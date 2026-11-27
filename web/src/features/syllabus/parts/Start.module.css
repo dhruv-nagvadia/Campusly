@@ -1,0 +1,60 @@
+/* Start-a-syllabus modal and board template picker (Flow 14c-1, screens c3 and c5). Tokens only. */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.nested {
+  min-width: 0;
+}
+
+.sources {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0 0 0 var(--space-32);
+  padding: 0;
+  list-style: none;
+}
+
+.preview {
+  min-width: 0;
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+@media (max-width: 639px) {
+  .footer {
+    flex-direction: column-reverse;
+  }
+
+  .footer > * {
+    width: 100%;
+  }
+
+  .sources {
+    margin-left: 0;
+  }
+}

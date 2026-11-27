@@ -1,0 +1,94 @@
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-6) var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.chips svg {
+  color: var(--color-accent-text);
+}
+
+.note {
+  margin-top: var(--space-24);
+  color: var(--color-text-secondary);
+}
+
+.state {
+  max-width: var(--size-modal-md);
+}
+
+/* ---------- Principal dashboard: date, key numbers, quick actions, cards ---------- */
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+}
+
+.quickWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.quickTitle {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.quick {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .quick {
+    grid-template-columns: repeat(auto-fit, minmax(var(--size-control-lg), max-content));
+  }
+}
+
+@media (min-width: 1024px) {
+  .quickWrap {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-24);
+  }
+
+  .quick {
+    flex: 1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,227 @@
+/* Flow 15b-1, screen b4: the page around the grid (information strip, code helper, action bar, print sheet). Tokens only. Mobile first. */
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  min-width: 0;
+}
+
+.barMain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+}
+
+.barTeacher {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.barExtra {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-16);
+  min-width: 0;
+}
+
+.barExtraOpen {
+  display: flex;
+}
+
+.detailsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-touch);
+  margin-left: auto;
+  padding: 0 var(--space-8);
+  background: transparent;
+  border: 0;
+  color: var(--color-text-link);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+}
+
+.detailsToggle:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.chevron {
+  transition: transform var(--duration-fast);
+}
+
+.chevronOpen {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 640px) {
+  .barExtra {
+    display: flex;
+  }
+
+  .detailsToggle {
+    display: none;
+  }
+}
+
+/* The code helper above the grid. */
+.helper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  min-width: 0;
+}
+
+.helperText {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.helperChips {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.helperEffect {
+  flex-basis: 100%;
+  min-height: var(--space-20);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* The bar with the buttons under the grid: fixed to the bottom of the screen on a phone. */
+.actionBar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) 0;
+  min-width: 0;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+}
+
+.actionButtons {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.unsaved {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (max-width: 639px) {
+  .actionBar {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--z-sticky);
+    padding: var(--space-12) var(--space-16);
+    background: var(--color-bg-surface);
+    border-top: var(--border-width-1) solid var(--color-border-default);
+  }
+
+  .actionButtons {
+    width: 100%;
+  }
+
+  .actionButtons > * {
+    flex: 1;
+  }
+}
+
+.entered {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.problems {
+  margin: 0;
+  padding-left: var(--space-20);
+}
+
+/* The A4 sheet print: names, roll numbers, components, totals and two signature lines. */
+.sheetHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-8);
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.sheetTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.sheetTable th,
+.sheetTable td {
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+}
+
+.sheetNum {
+  text-align: right;
+}
+
+.signatures {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-32);
+  margin-top: var(--space-48);
+}
+
+.signature {
+  flex: 1;
+  padding-top: var(--space-4);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  font-size: var(--font-size-sm);
+}

@@ -1,0 +1,367 @@
+/* My attendance (Flow 13d, screen D1). Tokens only. Phone first: seven short columns on a phone, more detail from 640. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.stackTight {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.busy {
+  opacity: 0.6;
+  transition: opacity var(--duration-fast);
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.reasonLine {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.chipRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.pad {
+  padding: var(--space-16);
+}
+
+/* ---------- month navigation and legend ---------- */
+
+.monthNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.monthTitle {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  text-align: center;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-24);
+  height: var(--space-20);
+  padding: 0 var(--space-4);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+
+/* ---------- month grid ---------- */
+
+.gridScroll {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.weekday {
+  padding: var(--space-8) var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.cell {
+  min-width: 0;
+  padding: 0;
+  vertical-align: top;
+  border-right: var(--border-width-1) solid var(--color-border-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.cell:last-child {
+  border-right: 0;
+}
+
+.cellEmpty {
+  background: var(--color-bg-canvas);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--size-touch);
+  height: calc(var(--space-64) + var(--space-12));
+  padding: var(--space-4) var(--space-2);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: center;
+  background: transparent;
+  border: 0;
+}
+
+@media (min-width: 640px) {
+  .inner {
+    align-items: flex-start;
+    height: calc(var(--space-64) + var(--space-20));
+    padding: var(--space-6) var(--space-8);
+    text-align: left;
+  }
+}
+
+.press {
+  cursor: pointer;
+}
+
+.press:hover {
+  opacity: 0.85;
+}
+
+.press:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: calc(var(--border-width-2) * -1);
+}
+
+.plain {
+  color: var(--color-text-muted);
+}
+
+/* Today: the day number sits in an accent disc (a word is in the accessible name too). */
+.today .dayNum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--space-20);
+  height: var(--space-20);
+  color: var(--color-text-on-accent);
+  background: var(--color-accent-default);
+  border-radius: var(--radius-full);
+}
+
+.dayNum {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.code {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+}
+
+.sub {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-tight);
+}
+
+.time {
+  display: none;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+@media (min-width: 640px) {
+  .time {
+    display: block;
+  }
+}
+
+.marks {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-4);
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+.stP {
+  color: var(--color-success-text);
+}
+
+.stL {
+  color: var(--color-warning-text);
+  background-color: var(--color-warning-soft);
+}
+
+.stA {
+  color: var(--color-danger-text);
+  background-color: var(--color-danger-soft);
+}
+
+.stLV {
+  color: var(--color-info-text);
+  background-color: var(--color-info-soft);
+}
+
+.kindOff {
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-sunken);
+}
+
+.kindHoliday {
+  color: var(--color-accent-text);
+  background-color: var(--color-accent-soft);
+}
+
+.swatch.stP {
+  background-color: var(--color-bg-surface);
+}
+
+/* ---------- totals ---------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-sunken);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.tileLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.tileValue {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.tileNote {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* ---------- my requests ---------- */
+
+.requests {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  background: var(--color-bg-sunken);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.requestTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+}
+
+.requestTitle {
+  font-weight: var(--font-weight-semibold);
+}
+
+.requestLine {
+  margin: 0;
+  font-size: var(--font-size-base);
+  overflow-wrap: anywhere;
+}

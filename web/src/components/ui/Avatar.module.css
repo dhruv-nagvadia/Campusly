@@ -1,0 +1,29 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  border-radius: var(--radius-full);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.sm {
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  font-size: var(--font-size-sm);
+}
+
+.md {
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  font-size: var(--font-size-md);
+}
+
+.lg {
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+  font-size: var(--font-size-lg);
+}

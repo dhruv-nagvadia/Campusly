@@ -1,0 +1,12 @@
+.wrap {
+  height: auto;
+  align-items: stretch;
+  padding-block: var(--space-8);
+}
+
+.area {
+  height: auto;
+  resize: vertical;
+  line-height: var(--line-height-base);
+  font-family: var(--font-family-base);
+}

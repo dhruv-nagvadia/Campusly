@@ -1,0 +1,49 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-10);
+  color: var(--color-accent-default);
+}
+
+.mark {
+  flex: none;
+}
+
+.stroke {
+  stroke: var(--color-text-on-accent);
+}
+
+.md .mark {
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+}
+
+.lg .mark {
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+}
+
+.wordmark {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+}
+
+.md .wordmark {
+  font-size: var(--font-size-lg);
+}
+
+.lg .wordmark {
+  font-size: var(--font-size-xl);
+}
+
+.inverse {
+  color: var(--color-brand-text);
+}
+
+.inverse .stroke {
+  stroke: var(--color-accent-default);
+}
+
+.inverse .wordmark {
+  color: var(--color-brand-text);
+}

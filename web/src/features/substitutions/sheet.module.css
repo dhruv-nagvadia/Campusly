@@ -1,0 +1,279 @@
+/* Substitution sheet (Flow 13e, screen E8). Tokens only. Mobile first. Everything marked no-print stays on the screen; the sheet is what is printed. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.screenPart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- date row ---------- */
+
+.dateRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) var(--space-12);
+  align-items: end;
+  min-width: 0;
+}
+
+.dateField {
+  grid-column: 1 / -1;
+  order: -1;
+}
+
+@media (min-width: 640px) {
+  .dateRow {
+    grid-template-columns: auto minmax(0, 14rem) auto;
+    justify-content: start;
+  }
+
+  .dateField {
+    grid-column: auto;
+    order: 0;
+  }
+}
+
+.dateNote {
+  grid-column: 1 / -1;
+}
+
+.footerButtons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+/* ---------- the sheet ---------- */
+
+.sheet {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+  padding: var(--space-16);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+}
+
+@media (min-width: 640px) {
+  .sheet {
+    padding: var(--space-24);
+  }
+}
+
+.school {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.schoolName {
+  margin: 0;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  overflow-wrap: anywhere;
+}
+
+.title {
+  align-self: center;
+  margin: 0;
+  padding: var(--space-4) var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-strong);
+  border-bottom: var(--border-width-1) solid var(--color-border-strong);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8) var(--space-16);
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.fact dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.fact dd {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------- periods: cards below, table from a wide sheet (always a table on paper) ---------- */
+
+.tableWide {
+  display: none;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.cardHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-12);
+  font-weight: var(--font-weight-semibold);
+}
+
+@container (min-width: 640px) {
+  .tableWide {
+    display: block;
+  }
+
+  .cards {
+    display: none;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-md);
+}
+
+.table th,
+.table td {
+  padding: var(--space-8) var(--space-6);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.table thead th {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.openText {
+  font-weight: var(--font-weight-bold);
+}
+
+.away {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.foot {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+/* ---------- on paper ---------- */
+
+@media print {
+  /* Paper is white: use the system colours so the Dark theme still prints dark text on light paper. */
+  .sheet {
+    color-scheme: light;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-border-default: GrayText;
+    --color-border-strong: GrayText;
+    max-width: none;
+    padding: 0;
+    color: CanvasText;
+    background: Canvas;
+    border: 0;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+
+  .tableWide {
+    display: block;
+  }
+
+  .cards {
+    display: none;
+  }
+
+  .table tr {
+    break-inside: avoid;
+  }
+}

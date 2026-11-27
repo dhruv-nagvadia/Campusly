@@ -1,0 +1,22 @@
+.track {
+  width: 100%;
+  height: var(--space-8);
+  overflow: hidden;
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-full);
+}
+
+.fill {
+  width: var(--progress, 0%);
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width var(--duration-base);
+}
+
+.accent {
+  background: var(--color-accent-default);
+}
+
+.success {
+  background: var(--color-success-default);
+}

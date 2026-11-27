@@ -1,0 +1,497 @@
+/* Flow 15a-3: the seating plan (a15) and the pieces a16 and a17 share. Tokens only. Mobile first; breakpoints 640 / 1024 / 1536 only. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.muted {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.danger {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.strong {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: var(--color-text-link);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .buttons > * {
+    flex: 1 1 100%;
+  }
+}
+
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (max-width: 639px) {
+  .headActions {
+    width: 100%;
+  }
+
+  .headActions > * {
+    flex: 1 1 100%;
+  }
+}
+
+.picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .picker {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+}
+
+.ruleLine {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+.plainList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- the sittings and the open plan ---------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  }
+}
+
+.sittingList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.sitting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-6);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.sitting:hover {
+  background: var(--color-bg-hover);
+}
+
+.sittingActive {
+  background: var(--color-bg-selected);
+  border-color: var(--color-accent-default);
+}
+
+.sittingHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.sittingClasses {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1023px) {
+  .hideNarrow {
+    display: none;
+  }
+}
+
+.panel {
+  min-width: 0;
+}
+
+.backRow {
+  margin-bottom: var(--space-12);
+}
+
+@media (min-width: 1024px) {
+  .backRow {
+    display: none;
+  }
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.tileValue {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.rooms > li {
+  min-width: 0;
+}
+
+.roomCard {
+  height: 100%;
+}
+
+.classChip {
+  padding: var(--space-4) var(--space-8);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+/* The tint of a class: a soft fill. The division label is always written in the seat, so colour is never the only sign. */
+.tint0 {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-default);
+}
+
+.tint1 {
+  background: var(--color-info-soft);
+  border-color: var(--color-info-default);
+}
+
+.tint2 {
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning-default);
+}
+
+/* ---------- seats ---------- */
+
+.gridOnly {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .gridOnly {
+    display: block;
+  }
+
+  .listOnlyNarrow {
+    display: none;
+  }
+}
+
+.seatGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: var(--size-touch);
+  padding: var(--space-2);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-xs);
+  text-align: center;
+  background: var(--color-bg-surface);
+}
+
+button.seat {
+  cursor: pointer;
+}
+
+button.seat:hover {
+  border-color: var(--color-accent-default);
+}
+
+.seatFree {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+}
+
+.seatNo {
+  font-weight: var(--font-weight-bold);
+}
+
+.seatWho {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seatList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seatRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--size-touch);
+  padding: var(--space-4) 0;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.seatRow:last-child {
+  border-bottom: 0;
+}
+
+.seatOwn {
+  background: var(--color-bg-selected);
+}
+
+.seatRowNo {
+  flex: none;
+  min-width: var(--space-24);
+  font-weight: var(--font-weight-bold);
+  text-align: right;
+}
+
+.seatRowName {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ---------- log ---------- */
+
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.logLine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-8);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.logLine:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.logLine p {
+  margin: 0;
+}
+
+/* ---------- dialogs ---------- */
+
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.saveButtons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .saveButtons {
+    flex-direction: column-reverse;
+  }
+
+  .saveButtons > * {
+    width: 100%;
+  }
+}
+
+.roomChoices {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roomChoice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-6) 0;
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.roomChoiceMain {
+  flex: 1 1 var(--size-modal-sm);
+  min-width: 0;
+}
+
+.roomOrder {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* ---------- a17 and the Home card: a short list of lines ---------- */
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-12);
+  padding: 0;
+  list-style: none;
+}
+
+.lines p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}

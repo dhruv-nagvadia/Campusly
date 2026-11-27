@@ -1,0 +1,139 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: var(--size-control-md);
+  padding: 0 var(--space-16);
+  border: var(--border-width-1) solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast),
+    box-shadow var(--duration-base) var(--ease-out),
+    transform var(--duration-base) var(--ease-out);
+}
+
+.button:active:not(:disabled) {
+  transform: none;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.sm {
+  height: var(--size-control-sm);
+  padding: 0 var(--space-12);
+  font-size: var(--font-size-md);
+}
+
+.md {
+  height: var(--size-control-md);
+}
+
+.lg {
+  height: var(--size-control-lg);
+  padding: 0 var(--space-24);
+  font-size: var(--font-size-lg);
+}
+
+.primary {
+  background: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.primary:hover {
+  background: var(--color-accent-hover);
+  box-shadow: var(--shadow-accent);
+}
+
+.secondary {
+  background: var(--color-bg-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.secondary:hover {
+  background: var(--color-bg-hover);
+  border-color: var(--color-border-strong);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--color-accent-text);
+}
+
+.ghost:hover {
+  background: var(--color-accent-soft);
+}
+
+.danger {
+  background: var(--color-danger-default);
+  color: var(--color-text-on-accent);
+}
+
+.danger:hover {
+  filter: brightness(0.92);
+}
+
+.dangerSoft {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-text);
+}
+
+.dangerSoft:hover {
+  filter: brightness(0.96);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.icon {
+  width: var(--size-control-md);
+  padding: 0;
+  color: var(--color-text-secondary);
+}
+
+.icon.sm {
+  width: var(--size-control-sm);
+}
+
+.icon.lg {
+  width: var(--size-control-lg);
+}
+
+.loading {
+  cursor: progress;
+}
+
+.disabled,
+.button:disabled {
+  background: var(--color-disabled-bg);
+  border-color: transparent;
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  filter: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.loading:disabled {
+  cursor: progress;
+}
+
+/* Phone: every button is at least a comfortable tap target. */
+@media (max-width: 639px) {
+  .sm,
+  .md {
+    height: var(--size-touch);
+  }
+}

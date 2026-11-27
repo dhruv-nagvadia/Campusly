@@ -1,0 +1,255 @@
+/* Flow 15b-1, screen b4: the marks grid and its footer. Tokens only. Mobile first. The grid scrolls inside its own box; the Roll and Student columns stay in view. */
+
+.wrap {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  container-type: inline-size;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--font-size-md);
+}
+
+.th {
+  padding: var(--space-8) var(--space-8);
+  background: var(--color-bg-sunken);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+  vertical-align: bottom;
+}
+
+.td {
+  padding: var(--space-4) var(--space-8);
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  vertical-align: middle;
+}
+
+.colRoll {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: var(--size-touch);
+  min-width: var(--size-touch);
+  text-align: center;
+}
+
+.colName {
+  position: sticky;
+  left: var(--size-touch);
+  z-index: 1;
+  min-width: calc(var(--size-touch) * 3);
+  border-right: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+}
+
+.colMark {
+  min-width: calc(var(--size-touch) + var(--space-12));
+  text-align: center;
+}
+
+.colTotal {
+  min-width: calc(var(--size-touch) * 2);
+  text-align: center;
+}
+
+.compName,
+.compMax {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.compMax {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-regular);
+}
+
+.roll {
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.nameCell {
+  display: table-cell;
+  font-weight: var(--font-weight-regular);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  display: block;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.adm {
+  display: block;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.rowLeft .td {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-muted);
+}
+
+.rowLeft .name {
+  color: var(--color-text-muted);
+}
+
+.input {
+  display: block;
+  width: 100%;
+  min-width: var(--size-touch);
+  min-height: var(--size-touch);
+  padding: var(--space-4);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.input:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.input[readonly] {
+  background: transparent;
+  border-color: transparent;
+}
+
+.inputChanged {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-default);
+}
+
+.inputWrong {
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-default);
+  border-width: var(--border-width-2);
+}
+
+.inputOff {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-border-default);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.total {
+  line-height: var(--line-height-tight);
+}
+
+.totalMain {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  white-space: nowrap;
+}
+
+.totalSmall {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.totalNone {
+  color: var(--color-text-muted);
+}
+
+.below {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--color-danger-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+}
+
+.msgRow .msgCell {
+  padding: 0;
+  background: var(--color-bg-surface);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+/* The sentences stay under the visible part of the grid, however far it is scrolled. */
+.msgList {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  inline-size: min(var(--size-modal-sm), 100cqw);
+  max-inline-size: 100%;
+  margin: 0;
+  padding: var(--space-4) var(--space-8) var(--space-8);
+  list-style: none;
+}
+
+.msg {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-6);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.msg svg {
+  flex: none;
+  margin-top: var(--space-2);
+}
+
+.msgError {
+  color: var(--color-danger-text);
+}
+
+.msgNote {
+  color: var(--color-info-text);
+}
+
+.footRow .td {
+  background: var(--color-bg-sunken);
+  text-align: center;
+}
+
+.footHead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  text-align: left;
+  font-weight: var(--font-weight-semibold);
+}
+
+.footCell {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 15b-2: a cell changed after the lock says so under the mark. */
+.corrected {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}

@@ -1,0 +1,31 @@
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  background: var(--color-bg-scrim);
+}
+
+.center {
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16);
+}
+
+.right {
+  justify-content: flex-end;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+}
+
+.panel:focus {
+  outline: 0;
+}

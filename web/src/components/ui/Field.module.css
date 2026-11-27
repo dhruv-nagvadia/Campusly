@@ -1,0 +1,103 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.label {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.required {
+  color: var(--color-danger-text);
+}
+
+.helper,
+.error {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-base);
+}
+
+.helper {
+  color: var(--color-text-secondary);
+}
+
+.error {
+  color: var(--color-danger-text);
+}
+
+/* Shared control look, imported by TextField, Select and friends through composes. */
+.control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  height: var(--size-control-md);
+  padding: 0 var(--space-12);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  transition:
+    border-color var(--duration-fast),
+    box-shadow var(--duration-base);
+}
+
+.control:hover {
+  border-color: var(--color-text-muted);
+}
+
+.control:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+.control.invalid {
+  border-color: var(--color-danger-default);
+}
+
+.control.invalid:focus-within {
+  box-shadow: var(--shadow-focus-danger);
+}
+
+.control.disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-border-default);
+  cursor: not-allowed;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: inherit;
+  font-size: var(--font-size-base);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.affix {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Phone: inputs are at least a comfortable tap target. */
+@media (max-width: 639px) {
+  .control {
+    height: var(--size-touch);
+  }
+}

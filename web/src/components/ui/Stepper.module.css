@@ -1,0 +1,62 @@
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-24);
+  height: var(--space-24);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+}
+
+.active {
+  color: var(--color-text-primary);
+}
+
+.active .dot,
+.done .dot {
+  background: var(--color-accent-default);
+  color: var(--color-text-on-accent);
+}
+
+.done {
+  color: var(--color-text-secondary);
+}
+
+/* Phone: only the current step keeps its label, so five steps fit in one row. */
+.label {
+  display: none;
+}
+
+.active .label {
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .list {
+    gap: var(--space-16);
+  }
+
+  .label {
+    display: inline;
+  }
+}

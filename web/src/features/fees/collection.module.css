@@ -1,0 +1,338 @@
+/* Flow 12a screens 1, 4 and 6 (fee dashboard, receipts, day close). Tokens only. Mobile first. Shared pieces live in fees.module.css. */
+
+/* ---------- table from 640 up, cards below ---------- */
+
+.tableFrom640 {
+  display: none;
+}
+
+.cardsBelow640 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  padding: var(--space-16);
+}
+
+@media (min-width: 640px) {
+  .tableFrom640 {
+    display: block;
+  }
+
+  .cardsBelow640 {
+    display: none;
+  }
+}
+
+.cardLink {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-16);
+  color: inherit;
+  font-weight: var(--font-weight-regular);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  overflow-wrap: anywhere;
+}
+
+.cardLink:hover {
+  text-decoration: none;
+  background: var(--color-bg-hover);
+}
+
+.cardRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+/* ---------- dashboard ---------- */
+
+.modeLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.modeLine {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.barList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.barItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.barHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+}
+
+/* On a phone the class bars become a plain list: the text already says the figures. */
+.barOnly {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .barOnly {
+    display: block;
+  }
+}
+
+.attentionList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.attentionItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: var(--size-touch);
+  padding: var(--space-8) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.attentionItem:first-child {
+  border-top: 0;
+}
+
+.attentionText {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-12) var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.tileAction {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* ---------- receipts ---------- */
+
+.struck {
+  text-decoration: line-through;
+  color: var(--color-text-muted);
+}
+
+.rowActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-4);
+}
+
+.tableFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.totalText {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-control-md);
+}
+
+/* ---------- day close ---------- */
+
+.dayGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .dayGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.totalRow {
+  font-weight: var(--font-weight-bold);
+}
+
+.sideLines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12) var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.sideLine {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.differenceText {
+  font-weight: var(--font-weight-semibold);
+}
+
+.clickRow {
+  cursor: pointer;
+}
+
+.pickCard {
+  width: 100%;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+}
+
+.pickCard:hover {
+  background: var(--color-bg-hover);
+}
+
+.pickCard:disabled {
+  cursor: default;
+}
+
+.pickCard:disabled:hover {
+  background: var(--color-bg-surface);
+}
+
+/* ---------- day sheet on paper ----------
+   The app shell, buttons, the date picker, the banners and Recent days carry the global "no-print" class, so only the sheet is left.
+   The print header and the sign-off lines are in the page and shown only on paper. */
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .printOnly {
+    display: block;
+  }
+
+  /* Paper is white: use the system colours so the Dark theme still prints dark text on light paper. */
+  .sheet {
+    color-scheme: light;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-muted: CanvasText;
+    --color-text-link: CanvasText;
+    --color-success-text: CanvasText;
+    --color-warning-text: CanvasText;
+    --color-danger-text: CanvasText;
+    --color-info-text: CanvasText;
+    --color-accent-text: CanvasText;
+    --color-bg-surface: Canvas;
+    --color-bg-sunken: Canvas;
+    --color-bg-hover: Canvas;
+    --color-border-default: GrayText;
+    --color-border-strong: GrayText;
+    color: CanvasText;
+    background: Canvas;
+  }
+
+  .dayGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.printHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-12);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.printTitle {
+  margin: 0;
+  font-size: var(--font-size-xl);
+}
+
+.signLines {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-32);
+  margin-top: var(--space-48);
+}
+
+.signLine {
+  padding-top: var(--space-8);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  font-size: var(--font-size-sm);
+}
+
+.emptyText {
+  margin: 0;
+  padding: var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}

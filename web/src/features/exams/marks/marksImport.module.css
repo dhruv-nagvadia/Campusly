@@ -1,0 +1,95 @@
+/* Flow 15b-1, screen b5: the import dialog. Tokens only. Phone: rejected rows as cards; from 640: a table that scrolls inside the dialog. */
+
+.step {
+  margin: 0;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+}
+
+.drop,
+.dropOn {
+  display: block;
+  min-width: 0;
+  border-radius: var(--radius-lg);
+}
+
+.dropOn {
+  outline: var(--border-width-2) dashed var(--color-accent-default);
+  outline-offset: 2px;
+  background: var(--color-accent-soft);
+}
+
+.rejHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.table {
+  display: none;
+  min-width: 0;
+  max-width: 100%;
+  max-height: calc(var(--size-modal-md) / 2);
+  overflow: auto;
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.tbl th,
+.tbl td {
+  padding: var(--space-6) var(--space-8);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.tbl th {
+  background: var(--color-bg-sunken);
+  color: var(--color-text-secondary);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .table {
+    display: block;
+  }
+
+  .cards {
+    display: none;
+  }
+}

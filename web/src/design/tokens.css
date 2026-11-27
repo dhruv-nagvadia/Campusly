@@ -1,0 +1,302 @@
+/*
+ * Campusly design tokens: the ONLY place raw colours, sizes, radii and fonts are written.
+ * Components use the semantic tokens (--color-*, --space-*, --radius-*, --font-*, --size-*).
+ * Primitives (--p-*) are used only inside this file. `npm run check:tokens` enforces both rules.
+ * Direction (2026-11-21, docs/reference/ui-design-brief.md): premium operational SaaS. Blue brand, light neutral canvas,
+ * white cards, rich navy text, 1px borders with light elevation; Dark = deep navy surfaces (not pure black).
+ * Spec: docs/rules/3-design-system.md
+ */
+
+:root {
+  /* ---------- Primitives ---------- */
+  --p-blue-50: #f3f7ff;
+  --p-blue-100: #e8f0ff;
+  --p-blue-200: #c4daff;
+  --p-blue-300: #91b4ff;
+  --p-blue-400: #5f8deb;
+  --p-blue-500: #275dce;
+  --p-blue-600: #214fad;
+  --p-blue-700: #1b418f;
+  --p-blue-800: #233c61;
+  --p-blue-900: #182a47;
+
+  --p-neutral-0: #ffffff;
+  --p-neutral-25: #f5f7fb;
+  --p-neutral-50: #f0f3f8;
+  --p-neutral-75: #e9edf4;
+  --p-neutral-100: #dfe5ef;
+  --p-neutral-200: #c9d2e0;
+  --p-neutral-300: #b5c3d7;
+  --p-neutral-350: #8fa0b8;
+  --p-neutral-400: #66768c;
+  --p-neutral-500: #55657b;
+  --p-neutral-600: #3e4d63;
+  --p-neutral-700: #344257;
+  --p-neutral-750: #243247;
+  --p-neutral-800: #1c293c;
+  --p-neutral-850: #152238;
+  --p-neutral-900: #101827;
+  --p-neutral-950: #0b111d;
+  --p-neutral-text-dark: #f2f6fc;
+
+  --p-green-100: #e3f4ec;
+  --p-green-300: #66dbaa;
+  --p-green-500: #16805d;
+  --p-green-700: #0f6448;
+  --p-green-900: #12382c;
+
+  --p-amber-100: #fff1d6;
+  --p-amber-300: #f5c56b;
+  --p-amber-500: #996000;
+  --p-amber-700: #7a4d00;
+  --p-amber-900: #3d2c0a;
+
+  --p-red-100: #fce8ea;
+  --p-red-300: #ff8894;
+  --p-red-500: #ba3342;
+  --p-red-700: #962634;
+  --p-red-900: #3f1a20;
+
+  --p-cyan-100: #e0f4f8;
+  --p-cyan-300: #6fd3e6;
+  --p-cyan-500: #0e7490;
+  --p-cyan-700: #0b5c73;
+  --p-cyan-900: #0f3640;
+
+  /* ---------- Scale tokens (same in both themes) ---------- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --border-width-1: 1px;
+  --border-width-2: 2px;
+
+  /* Inter for Latin; Noto Sans Gujarati picks up Gujarati script (unicode-range), then system fallbacks. */
+  --font-family-base: 'Inter Variable', 'Inter', 'Noto Sans Gujarati', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-family-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Type scale: caption 12, helper 13, body 14, body large / card heading 16, section 20, page title 28, display 36. */
+  --font-size-xs: 12px;
+  --font-size-sm: 12px;
+  --font-size-md: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 28px;
+  --font-size-3xl: 36px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.28;
+  --line-height-base: 1.57;
+
+  /* Component sizing */
+  --size-control-sm: 36px;
+  --size-control-md: 44px;
+  --size-control-lg: 48px;
+  /* Smallest tap target on touch (phone) widths. */
+  --size-touch: 44px;
+  --size-icon-sm: 16px;
+  --size-icon-md: 20px;
+  --size-icon-lg: 24px;
+  --size-sidebar: 256px;
+  --size-sidebar-collapsed: 72px;
+  --size-topbar: 64px;
+  --size-auth-card: 440px;
+  --size-wizard: 720px;
+  --size-modal-sm: 440px;
+  --size-modal-md: 560px;
+  --size-drawer-md: 480px;
+  --size-drawer-lg: 640px;
+  --size-content-max: 1280px;
+  /* Demo SMS banner (mock mode) and the brand-panel decoration on sign-in pages. */
+  --size-notification: 380px;
+  --size-orb: 420px;
+  /* Stat card icon tile. */
+  --size-stat-icon: 40px;
+  /* Bar chart plot height on dashboard cards. */
+  --size-chart: 132px;
+  /* Narrowest a dashboard card gets before the grid drops a column. */
+  --size-card-min: 320px;
+  /* Sign-in brand panel: the sidebar of the small app preview. */
+  --size-preview-side: 88px;
+  /* Demo phone apps (src/apps): the phone frame of the laptop preview and the bottom tab bar. */
+  --size-phone-width: 400px;
+  --size-phone-height: 860px;
+  --size-phone-bezel: 10px;
+  --size-tabbar: 64px;
+  --radius-phone: 44px;
+
+  --z-sticky: 20;
+  --z-overlay: 100;
+  --z-modal: 110;
+  --z-popover: 120;
+  --z-toast: 200;
+
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-caps: 0.06em;
+  --lift-1: -1px;
+}
+
+/* ---------- Semantic colours: Light ---------- */
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg-canvas: var(--p-neutral-25);
+  --color-bg-surface: var(--p-neutral-0);
+  --color-bg-sunken: var(--p-neutral-50);
+  --color-bg-sidebar: var(--p-neutral-0);
+  --color-bg-hover: var(--p-neutral-50);
+  --color-bg-selected: var(--p-blue-100);
+  --color-bg-overlay: var(--p-neutral-850);
+  --color-bg-scrim: rgb(16 24 39 / 0.48);
+
+  --color-border-default: var(--p-neutral-100);
+  --color-border-strong: var(--p-neutral-200);
+  --color-border-focus: var(--p-blue-500);
+
+  --color-text-primary: var(--p-neutral-850);
+  --color-text-secondary: var(--p-neutral-500);
+  --color-text-muted: var(--p-neutral-400);
+  --color-text-on-accent: var(--p-neutral-0);
+  --color-text-link: var(--p-blue-600);
+
+  --color-accent-default: var(--p-blue-500);
+  --color-accent-hover: var(--p-blue-600);
+  --color-accent-soft: var(--p-blue-100);
+  --color-accent-text: var(--p-blue-600);
+  /* Sidebar: the selected item is a soft blue row with blue text (not a filled button). */
+  --color-nav-selected-text: var(--p-blue-600);
+
+  --color-success-default: var(--p-green-500);
+  --color-success-soft: var(--p-green-100);
+  --color-success-text: var(--p-green-700);
+  --color-warning-default: var(--p-amber-500);
+  --color-warning-soft: var(--p-amber-100);
+  --color-warning-text: var(--p-amber-700);
+  --color-danger-default: var(--p-red-500);
+  --color-danger-soft: var(--p-red-100);
+  --color-danger-text: var(--p-red-700);
+  --color-info-default: var(--p-cyan-500);
+  --color-info-soft: var(--p-cyan-100);
+  --color-info-text: var(--p-cyan-700);
+
+  --color-disabled-bg: var(--p-neutral-50);
+  --color-disabled-text: var(--p-neutral-350);
+  --color-control-knob: var(--p-neutral-0);
+  --color-tooltip-bg: var(--p-neutral-850);
+  --color-tooltip-text: var(--p-neutral-0);
+
+  /* Elevation: light and navy-tinted. Borders carry the structure on normal cards; shadows lift overlays. */
+  --shadow-xs: 0 1px 2px rgb(21 34 56 / 0.04);
+  --shadow-sm: 0 1px 2px rgb(21 34 56 / 0.05), 0 1px 3px rgb(21 34 56 / 0.04);
+  --shadow-md: 0 4px 12px rgb(21 34 56 / 0.08), 0 1px 3px rgb(21 34 56 / 0.05);
+  --shadow-lg: 0 20px 40px rgb(21 34 56 / 0.14), 0 6px 12px rgb(21 34 56 / 0.06);
+  --shadow-accent: 0 1px 2px rgb(21 34 56 / 0.1);
+  --shadow-focus: 0 0 0 3px rgb(39 93 206 / 0.22);
+  --shadow-focus-danger: 0 0 0 3px rgb(186 51 66 / 0.2);
+  /* The phone frame of the app preview: a dark bezel in both themes. */
+  --color-phone-bezel: var(--p-neutral-950);
+
+  /* Brand panel on the sign-in pages. */
+  --gradient-brand: linear-gradient(155deg, var(--p-blue-900) 0%, var(--p-blue-700) 52%, var(--p-blue-500) 100%);
+  --gradient-canvas: radial-gradient(circle at 100% 0%, var(--p-blue-100) 0%, transparent 42%);
+  --color-brand-text: var(--p-neutral-0);
+  --color-brand-text-soft: rgb(255 255 255 / 0.8);
+  --color-brand-glass: rgb(255 255 255 / 0.08);
+  --color-brand-glass-strong: rgb(255 255 255 / 0.16);
+  --color-brand-glass-border: rgb(255 255 255 / 0.18);
+  --color-brand-orb: rgb(255 255 255 / 0.06);
+  --color-sms-icon: var(--p-green-500);
+}
+
+/* ---------- Semantic colours: Dark (deep navy) ---------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg-canvas: var(--p-neutral-900);
+  --color-bg-surface: var(--p-neutral-800);
+  --color-bg-sunken: var(--p-neutral-750);
+  --color-bg-sidebar: var(--p-neutral-950);
+  --color-bg-hover: var(--p-neutral-750);
+  --color-bg-selected: var(--p-blue-800);
+  --color-bg-overlay: var(--p-neutral-950);
+  --color-bg-scrim: rgb(5 9 16 / 0.7);
+
+  --color-border-default: var(--p-neutral-700);
+  --color-border-strong: var(--p-neutral-600);
+  --color-border-focus: var(--p-blue-300);
+
+  --color-text-primary: var(--p-neutral-text-dark);
+  --color-text-secondary: var(--p-neutral-300);
+  --color-text-muted: var(--p-neutral-350);
+  --color-text-on-accent: var(--p-neutral-900);
+  --color-text-link: var(--p-blue-300);
+
+  --color-accent-default: var(--p-blue-300);
+  --color-accent-hover: var(--p-blue-200);
+  --color-accent-soft: var(--p-blue-800);
+  --color-accent-text: var(--p-blue-300);
+  --color-nav-selected-text: var(--p-blue-200);
+
+  --color-success-default: var(--p-green-300);
+  --color-success-soft: var(--p-green-900);
+  --color-success-text: var(--p-green-300);
+  --color-warning-default: var(--p-amber-300);
+  --color-warning-soft: var(--p-amber-900);
+  --color-warning-text: var(--p-amber-300);
+  --color-danger-default: var(--p-red-300);
+  --color-danger-soft: var(--p-red-900);
+  --color-danger-text: var(--p-red-300);
+  --color-info-default: var(--p-cyan-300);
+  --color-info-soft: var(--p-cyan-900);
+  --color-info-text: var(--p-cyan-300);
+
+  --color-disabled-bg: var(--p-neutral-750);
+  --color-disabled-text: var(--p-neutral-350);
+  --color-control-knob: var(--p-neutral-text-dark);
+  --color-tooltip-bg: var(--p-neutral-700);
+  --color-tooltip-text: var(--p-neutral-text-dark);
+
+  --shadow-xs: 0 1px 2px rgb(0 0 0 / 0.2);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.24), 0 1px 3px rgb(0 0 0 / 0.16);
+  --shadow-md: 0 6px 16px rgb(0 0 0 / 0.32), 0 1px 3px rgb(0 0 0 / 0.2);
+  --shadow-lg: 0 24px 48px rgb(0 0 0 / 0.45), 0 8px 16px rgb(0 0 0 / 0.25);
+  --shadow-accent: 0 1px 2px rgb(0 0 0 / 0.3);
+  --shadow-focus: 0 0 0 3px rgb(145 180 255 / 0.3);
+  --shadow-focus-danger: 0 0 0 3px rgb(255 136 148 / 0.26);
+
+  --gradient-brand: linear-gradient(155deg, var(--p-neutral-950) 0%, var(--p-blue-900) 55%, var(--p-blue-800) 100%);
+  --gradient-canvas: radial-gradient(circle at 100% 0%, var(--p-blue-900) 0%, transparent 40%);
+  --color-brand-text: var(--p-neutral-text-dark);
+  --color-brand-text-soft: rgb(242 246 252 / 0.76);
+  --color-brand-glass: rgb(255 255 255 / 0.05);
+  --color-brand-glass-strong: rgb(255 255 255 / 0.1);
+  --color-brand-glass-border: rgb(255 255 255 / 0.12);
+  --color-brand-orb: rgb(145 180 255 / 0.07);
+  --color-sms-icon: var(--p-green-300);
+}

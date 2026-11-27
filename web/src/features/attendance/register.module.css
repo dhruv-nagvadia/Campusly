@@ -1,0 +1,612 @@
+/* Flow 13b, screens B1 (roll list), B2 (read view), B3 (correction drawer) and the history drawer. Tokens only. Mobile first.
+   The roll list sizes itself from its own width (container query), because the menu changes how much room the page has. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+.small {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  overflow-wrap: anywhere;
+}
+
+.name {
+  font-weight: var(--font-weight-semibold);
+  overflow-wrap: anywhere;
+}
+
+.formStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  min-width: 0;
+}
+
+/* ---------- toolbar: date arrows and actions ---------- */
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.dateNav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.dateText {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (max-width: 639px) {
+  .actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (min-width: 640px) {
+  .toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .dateText {
+    flex: 0 1 auto;
+    min-width: var(--size-sidebar-collapsed);
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.markedBy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.windowLine {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+/* ---------- counters ---------- */
+
+.counters {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+}
+
+.counterNumber {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.counterLabel {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .counter {
+    padding: var(--space-12);
+  }
+
+  .counterLabel {
+    font-size: var(--font-size-sm);
+  }
+}
+
+/* ---------- roll list ---------- */
+
+.rollWrap {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.rollHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.rollTitle {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  min-width: 0;
+  padding: var(--space-12) var(--space-16);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.rowMain {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12);
+  min-width: 0;
+}
+
+.roll {
+  min-width: var(--size-icon-lg);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  text-align: right;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-8);
+}
+
+.extras {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.detail {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+  overflow-wrap: anywhere;
+}
+
+@container (min-width: 640px) {
+  .extras {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .extras.single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    padding: var(--space-12) var(--space-24);
+  }
+
+  .rollHead {
+    padding: var(--space-12) var(--space-24);
+  }
+}
+
+/* One status button: a letter and a word, so colour is never the only sign. */
+.status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: calc(var(--size-touch) * 2.5);
+  min-height: var(--size-touch);
+  padding: 0 var(--space-12);
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  background: var(--color-bg-surface);
+  border: var(--border-width-2) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  user-select: none;
+}
+
+.status:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.status:disabled {
+  cursor: not-allowed;
+}
+
+.statusLetter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-icon-md);
+  height: var(--size-icon-md);
+  font-weight: var(--font-weight-bold);
+  background: var(--color-bg-surface);
+  border-radius: var(--radius-full);
+}
+
+.sP {
+  color: var(--color-success-text);
+  background: var(--color-success-soft);
+  border-color: var(--color-success-default);
+}
+
+.sA {
+  color: var(--color-danger-text);
+  background: var(--color-danger-soft);
+  border-color: var(--color-danger-default);
+}
+
+.sL {
+  color: var(--color-warning-text);
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning-default);
+}
+
+.sH {
+  color: var(--color-warning-text);
+  background: var(--color-warning-soft);
+  border-color: var(--color-warning-default);
+  border-style: dashed;
+}
+
+.sLV {
+  color: var(--color-info-text);
+  background: var(--color-info-soft);
+  border-color: var(--color-info-default);
+}
+
+.sP:disabled,
+.sA:disabled,
+.sL:disabled,
+.sH:disabled,
+.sLV:disabled {
+  opacity: 0.75;
+}
+
+.empty {
+  margin: 0;
+  padding: var(--space-12);
+  color: var(--color-text-secondary);
+  text-align: center;
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-md);
+}
+
+/* ---------- submit bar ---------- */
+
+.submitBar {
+  position: sticky;
+  bottom: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12) 0;
+  background: var(--color-bg-canvas);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.submitBar > button {
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .submitBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .submitBar > button {
+    width: auto;
+  }
+}
+
+/* ---------- correction drawer ---------- */
+
+.kindRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+  min-width: 0;
+  padding: var(--space-12);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.lineHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.lineWho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.lineFields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+@media (min-width: 640px) {
+  .lineFields {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+}
+
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding: var(--space-12);
+  background: var(--color-bg-sunken);
+  border-radius: var(--radius-lg);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--size-touch);
+  padding: var(--space-8) var(--space-12);
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: left;
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.result:hover {
+  background: var(--color-bg-hover);
+}
+
+.result:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- history drawer ---------- */
+
+.history {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-12) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+.historyItem:first-child {
+  border-top: 0;
+}
+
+.historyHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.historyTime {
+  font-weight: var(--font-weight-semibold);
+}
+
+.historyLine {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- daily sheet on paper ----------
+   The app shell hides itself when printing and everything on screen carries the global "no-print" class,
+   so only the sheet is left. */
+
+.printOnly {
+  display: none;
+}
+
+@media print {
+  .printOnly {
+    display: block;
+  }
+
+  /* Paper is white: use the system colours so the Dark theme still prints dark text on light paper. */
+  .sheet {
+    color-scheme: light;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-muted: CanvasText;
+    --color-border-default: GrayText;
+    --color-border-strong: GrayText;
+    color: CanvasText;
+    background: Canvas;
+  }
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.sheetTitle {
+  margin: 0;
+  font-size: var(--font-size-2xl);
+}
+
+.sheetFacts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-24);
+  margin: 0;
+  padding: var(--space-12) 0;
+  border-top: var(--border-width-1) solid var(--color-border-default);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+}
+
+.sheetFacts dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.sheetFacts dd {
+  margin: 0 0 var(--space-8);
+  font-weight: var(--font-weight-semibold);
+}
+
+.sheetSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  break-inside: avoid;
+}
+
+.sheetHeading {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.sheetList {
+  margin: 0;
+  padding-left: var(--space-20);
+}
+
+/* ---------- filter chips and layout variants ---------- */
+
+.chip {
+  min-height: var(--size-touch);
+  padding: 0 var(--space-12);
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--font-size-md);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-default);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+}
+
+.chip:hover {
+  background: var(--color-bg-hover);
+}
+
+.chip:focus-visible {
+  outline: var(--border-width-2) solid var(--color-border-focus);
+  outline-offset: 2px;
+}
+
+.chipOn {
+  color: var(--color-accent-text);
+  font-weight: var(--font-weight-semibold);
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-default);
+}
+
+.noRoll {
+  grid-template-columns: minmax(0, 1fr) auto;
+}

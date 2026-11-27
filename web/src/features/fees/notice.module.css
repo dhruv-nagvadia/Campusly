@@ -1,0 +1,204 @@
+/* Demand notice (Flow 12b screen 12): the on-screen bar and the letters. Tokens only. Letters are black and greys; the bar is hidden on paper (no-print). */
+
+@page {
+  size: A4;
+  margin: 15mm;
+}
+
+.bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-12);
+}
+
+.barControls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-12);
+  align-items: end;
+}
+
+.barButtons {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-8);
+}
+
+.barButtons > * {
+  width: 100%;
+}
+
+.count {
+  font-weight: var(--font-weight-semibold);
+}
+
+@media (min-width: 640px) {
+  .barControls {
+    grid-template-columns: minmax(0, 220px) auto minmax(0, 1fr);
+  }
+
+  .barButtons {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+
+  .barButtons > * {
+    width: auto;
+  }
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.letters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-width: 0;
+}
+
+.letter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+  max-width: 760px;
+  padding: var(--space-24);
+  background: var(--color-bg-surface);
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-12);
+  border-bottom: var(--border-width-1) solid var(--color-border-strong);
+}
+
+.schoolName {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+}
+
+.muted {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-md);
+}
+
+.date {
+  align-self: flex-end;
+}
+
+.to {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.subject {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
+
+.tableWrap {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.lines {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lines th,
+.lines td {
+  padding: var(--space-8) var(--space-6);
+  border-bottom: var(--border-width-1) solid var(--color-border-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.lines thead th {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lines .money {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lines tfoot th,
+.lines tfoot td {
+  border-bottom: 0;
+  font-weight: var(--font-weight-bold);
+}
+
+.credit {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.body {
+  margin: 0;
+  line-height: var(--line-height-base);
+}
+
+.foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-12);
+  border-top: var(--border-width-1) solid var(--color-border-default);
+}
+
+@media (min-width: 640px) {
+  .letter {
+    padding: var(--space-32);
+  }
+}
+
+@media print {
+  .letters {
+    display: block;
+  }
+
+  /* Paper is white: use the system colours so the Dark theme still prints dark text on light paper. */
+  .letter {
+    color-scheme: light;
+    --color-text-primary: CanvasText;
+    --color-text-secondary: CanvasText;
+    --color-text-muted: CanvasText;
+    --color-bg-surface: Canvas;
+    --color-border-default: GrayText;
+    --color-border-strong: GrayText;
+    max-width: none;
+    padding: 0;
+    color: CanvasText;
+    background: Canvas;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    break-after: page;
+  }
+
+  .letter:last-child {
+    break-after: auto;
+  }
+
+  .lines tr {
+    break-inside: avoid;
+  }
+}
