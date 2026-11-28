@@ -1,4 +1,5 @@
 export type InstalmentStatus = 'paid' | 'due' | 'overdue' | 'upcoming';
+export type PaymentMethod = 'upi' | 'card' | 'netbanking';
 
 export interface FeeStudent {
   id: string;
@@ -13,6 +14,12 @@ export interface FeeInstalment {
   status: InstalmentStatus;
   dueDate: string;
   paidOn: string | null;
+  receiptId: string | null;
+}
+
+export interface FeeReceiptItem {
+  title: string;
+  amount: number;
 }
 
 export interface FeeReceipt {
@@ -20,6 +27,12 @@ export interface FeeReceipt {
   number: string;
   paidOn: string;
   amount: number;
+  method: string;
+  reference: string;
+  payer: string;
+  studentName: string;
+  classLabel: string;
+  items: FeeReceiptItem[];
 }
 
 export interface FeesSummary {
@@ -30,4 +43,13 @@ export interface FeesSummary {
   paidThisYear: number;
   instalments: FeeInstalment[];
   receipts: FeeReceipt[];
+}
+
+export interface PayFeesBody {
+  instalmentIds: string[];
+  method: PaymentMethod;
+}
+
+export interface PayFeesResponse {
+  receiptId: string;
 }

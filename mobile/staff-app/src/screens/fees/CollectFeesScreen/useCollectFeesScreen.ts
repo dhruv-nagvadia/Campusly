@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Alert } from 'react-native';
 import { useRoute } from '@react-navigation/native';
+
+import { useToast } from '@/hooks/useToast';
+import { useAppNavigation } from '@/navigation/useAppNavigation';
 
 import {
   useCollectPaymentMutation,
@@ -34,6 +36,8 @@ const groupDigits = (value: number) => formatRupees(value).replace('₹ ', '');
 
 export const useCollectFeesScreen = () => {
   const route = useRoute<CollectFeesRoute>();
+  const toast = useToast();
+  const { navigation } = useAppNavigation();
   const [search, setSearch] = useState('');
   const [studentId, setStudentId] = useState<string | null>(route.params?.studentId ?? null);
   const [selectedDues, setSelectedDues] = useState<string[]>([]);
@@ -108,10 +112,10 @@ export const useCollectFeesScreen = () => {
         reference: modeOption.referenceLabel ? reference.trim() : undefined,
       }).unwrap();
       setShowErrors(false);
-      setReference('');
-      Alert.alert('Payment collected', `${formatRupees(total)} from ${student.name}.\nReceipt ${result.receiptNumber} is ready to print.`);
+      reset();
+      navigation.navigate('CollectSuccess', { receiptId: result.receiptId });
     } catch (collectError) {
-      Alert.alert('Could not collect', getErrorMessage(collectError));
+      toast(getErrorMessage(collectError), 'danger');
     }
   };
 

@@ -5,8 +5,11 @@ import { Ionicons } from '@react-native-vector-icons/ionicons';
 import AppButton from '@/components/AppButton';
 import Avatar from '@/components/Avatar';
 import Card from '@/components/Card';
+import IconCircle from '@/components/IconCircle';
 import InfoCard from '@/components/InfoCard';
 import Pill from '@/components/Pill';
+import ProgressBar from '@/components/ProgressBar';
+import QuickAction from '@/components/QuickAction';
 import ScreenContainer from '@/components/ScreenContainer';
 import SectionHeader from '@/components/SectionHeader';
 import StateView from '@/components/StateView';
@@ -27,6 +30,9 @@ const HomeScreen = () => {
     onOpenNotifications,
     onOpenProfile,
     onFullWeek,
+    onOpenPunch,
+    onOpen,
+    refreshing,
   } = useHomeScreen();
 
   if (isLoading) return <StateView status="loading" />;
@@ -35,7 +41,7 @@ const HomeScreen = () => {
   const alertAction = home.alert ? onOpenTarget(home.alert.target) : undefined;
 
   return (
-    <ScreenContainer edges={['top']}>
+    <ScreenContainer edges={['top']} refreshing={refreshing} onRefresh={onRetry}>
       <View style={styles.header}>
         <View style={styles.headerText}>
           <Text style={styles.greeting}>
@@ -68,6 +74,25 @@ const HomeScreen = () => {
           {alertAction ? <AppButton title={home.alert.actionLabel} size="sm" onPress={alertAction} /> : null}
         </View>
       ) : null}
+
+      {home.actions.length > 0 ? (
+        <View style={styles.actions}>
+          {home.actions.map((action) => (
+            <QuickAction key={action.id} label={action.label} icon={action.icon} tone={action.tone} badge={action.badge} onPress={() => onOpen(action.target)} />
+          ))}
+        </View>
+      ) : null}
+
+      <Card onPress={onOpenPunch}>
+        <View style={styles.punch}>
+          <IconCircle icon="finger-print" tone="info" shape="square" />
+          <View style={styles.personText}>
+            <Text style={styles.personName}>My attendance</Text>
+            <Text style={styles.personDetail}>Punch in and out, leave and this month</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={Size.icon} color={Color.textMuted} />
+        </View>
+      </Card>
 
       {home.people.length > 0 ? <SectionHeader title={home.peopleTitle} /> : null}
       {home.people.map((person) => (
@@ -105,6 +130,50 @@ const HomeScreen = () => {
           />
         ))}
       </View>
+
+      {home.progress.length > 0 ? (
+        <>
+          <SectionHeader title="This term" />
+          <Card>
+            {home.progress.map((goal, index) => (
+              <View key={goal.id} style={[styles.goal, index > 0 && styles.goalDivider]}>
+                <Text style={styles.goalTitle}>{goal.title}</Text>
+                <Text style={styles.goalValue}>{goal.value}</Text>
+                <ProgressBar value={goal.ratio} tone={goal.tone} />
+                <Text style={styles.personDetail}>{goal.detail}</Text>
+              </View>
+            ))}
+          </Card>
+        </>
+      ) : null}
+
+      {home.lists.map((list) => (
+        <React.Fragment key={list.id}>
+          <SectionHeader title={list.title} />
+          <Card padded={false}>
+            {list.items.map((item, index) => {
+              const action = onOpenTarget(item.target);
+              return (
+                <Pressable
+                  key={item.id}
+                  accessibilityRole={action ? 'button' : undefined}
+                  disabled={!action}
+                  onPress={action}
+                  style={({ pressed }) => [styles.listRow, index > 0 && styles.slotDivider, pressed && action && styles.pressed]}
+                >
+                  <IconCircle icon={item.icon} tone={item.tone} />
+                  <View style={styles.personText}>
+                    <Text style={styles.listTitle}>{item.title}</Text>
+                    <Text style={styles.personDetail}>{item.detail}</Text>
+                  </View>
+                  {item.trailing ? <Text style={styles.trailing}>{item.trailing}</Text> : null}
+                  {action ? <Ionicons name="chevron-forward" size={Size.iconSm + 2} color={Color.textMuted} /> : null}
+                </Pressable>
+              );
+            })}
+          </Card>
+        </React.Fragment>
+      ))}
 
       {timetable.length > 0 ? (
         <>

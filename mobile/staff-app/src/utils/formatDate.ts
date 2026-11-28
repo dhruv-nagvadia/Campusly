@@ -60,6 +60,26 @@ export const formatDayOfMonth = (iso: string): string => String(new Date(iso).ge
 /** Day key for grouping: "2026-11-24" */
 export const dayKey = (iso: string): string => iso.slice(0, 10);
 
+/** "Today", "Tomorrow", "In 10 days", or "" when past. */
+export const formatCountdown = (iso: string, now: Date = new Date()): string => {
+  const diff = daysFromToday(iso, now);
+  if (diff < 0) return '';
+  if (diff === 0) return 'Today';
+  if (diff === 1) return 'Tomorrow';
+  return `In ${diff} days`;
+};
+
+/** "Sat, 5 Dec · 10:00 am" */
+export const formatDayTime = (iso: string): string => `${formatWeekday(iso)} · ${formatTime(iso)}`;
+
+/** "Friday, 28 November" */
+export const formatLongDay = (iso: string): string => {
+  const date = new Date(iso);
+  const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${days[date.getDay()]}, ${date.getDate()} ${months[date.getMonth()]}`;
+};
+
 /** "Just now", "25 min ago", "2h ago" today; otherwise "Yesterday" or "21 Nov". */
 export const formatAgo = (iso: string, now: Date = new Date()): string => {
   if (daysFromToday(iso, now) !== 0) return formatRelativeDay(iso);

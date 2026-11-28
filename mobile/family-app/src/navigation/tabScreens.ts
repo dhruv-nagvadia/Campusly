@@ -1,20 +1,20 @@
 import type { ComponentType } from 'react';
 
-import PlaceholderScreen from '@/screens/common/PlaceholderScreen';
+import type { FamilyRole } from '@/redux/api/auth/types';
 import DiaryScreen from '@/screens/diary/DiaryScreen';
 import FeesScreen from '@/screens/fees/FeesScreen';
 import HomeScreen from '@/screens/home/HomeScreen';
 import MessagesScreen from '@/screens/messages/MessagesScreen';
 import MoreScreen from '@/screens/more/MoreScreen';
+import ExamsScreen from '@/screens/student/ExamsScreen';
+import NoticesScreen from '@/screens/student/NoticesScreen';
+import StudentHomeScreen from '@/screens/student/StudentHomeScreen';
+import StudentHomeworkScreen from '@/screens/student/StudentHomeworkScreen';
 import type { TabName } from '@/navigation/types';
 
-/** Screens that are built; every other tab shows PlaceholderScreen. */
-const TAB_SCREENS: Partial<Record<TabName, ComponentType>> = {
-  Home: HomeScreen,
-  Fees: FeesScreen,
-  Diary: DiaryScreen,
-  Messages: MessagesScreen,
-  More: MoreScreen,
+const SCREENS: Record<FamilyRole, Partial<Record<TabName, ComponentType>>> = {
+  parent: { Home: HomeScreen, Fees: FeesScreen, Diary: DiaryScreen, Messages: MessagesScreen, More: MoreScreen },
+  student: { Home: StudentHomeScreen, Exams: ExamsScreen, Notices: NoticesScreen, Homework: StudentHomeworkScreen, More: MoreScreen },
 };
 
-export const screenForTab = (name: TabName): ComponentType => TAB_SCREENS[name] ?? PlaceholderScreen;
+export const screenForTab = (role: FamilyRole, name: TabName): ComponentType => SCREENS[role][name] ?? MoreScreen;

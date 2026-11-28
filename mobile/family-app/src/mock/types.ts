@@ -7,6 +7,7 @@ export interface MockRequest {
   url: string;
   method?: HttpMethod;
   body?: unknown;
+  params?: Record<string, string>;
 }
 
 export interface MockError {
@@ -14,9 +15,9 @@ export interface MockError {
   data: { message: string };
 }
 
-export type MockHandler = (body: unknown) => unknown;
+export type MockHandler = (body: unknown, params: Record<string, string>) => unknown;
 
 export interface DemoAccount {
   mobile: string;
-  user: SessionUser;
+  profiles: SessionUser[];
 }

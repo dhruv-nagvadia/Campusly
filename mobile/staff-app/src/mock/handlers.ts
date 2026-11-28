@@ -1,30 +1,23 @@
 import { DEMO_OTP } from '@/mock/data/accounts';
 import { COLLECT_STUDENTS } from '@/mock/data/collection';
-import { toLocalIso } from '@/mock/data/dates';
 import { badgeCounts, buildHome } from '@/mock/data/homes';
 import { db } from '@/mock/db';
 import { MockHttpError } from '@/mock/mockError';
+import { staffRoutes } from '@/mock/routes/staff';
+import { nowIso, requireAccount } from '@/mock/session';
 import type { MockHandler, MockRequest } from '@/mock/types';
 import type { DecideApprovalBody } from '@/redux/api/approvals/types';
 import type { SubmitAttendanceBody } from '@/redux/api/attendance/types';
-import type { RequestOtpBody, RequestOtpResponse, StaffRole, VerifyOtpBody, VerifyOtpResponse } from '@/redux/api/auth/types';
+import type { RequestOtpBody, RequestOtpResponse, VerifyOtpBody, VerifyOtpResponse } from '@/redux/api/auth/types';
 import type { CollectPaymentBody, CollectPaymentResponse, StudentDues } from '@/redux/api/collection/types';
 import { formatRupees } from '@/utils/formatRupees';
 import { maskMobile } from '@/utils/formatMobile';
 
-const requireAccount = (...roles: StaffRole[]) => {
-  const account = db.currentAccount();
-  if (!account) throw new MockHttpError(401, 'Your session has ended. Please sign in again.');
-  if (roles.length > 0 && !roles.includes(account.user.role)) {
-    throw new MockHttpError(403, 'You do not have access to this.');
-  }
-  return account;
-};
-
 const receiptNumber = (serial: number) => `BOP/26-27/${String(serial).padStart(4, '0')}`;
-const now = () => toLocalIso(new Date());
+const now = nowIso;
 
 const routes: Record<string, MockHandler> = {
+  ...staffRoutes,
   'POST /auth/otp': (body): RequestOtpResponse => {
     const { mobile } = body as RequestOtpBody;
     if (!db.findAccount(mobile)) throw new MockHttpError(404, 'This mobile number is not registered with your school.');
@@ -67,8 +60,10 @@ const routes: Record<string, MockHandler> = {
   },
 
   'GET /approvals': () => {
-    requireAccount('principal');
-    return { items: [...db.approvals].sort((a, b) => b.requestedAt.localeCompare(a.requestedAt)) };
+    const { user } = requireAccount('principal');
+    // A maker never approves their own request.
+    const items = db.approvals.filter((item) => item.requester.name !== user.name);
+    return { items: items.sort((a, b) => b.requestedAt.localeCompare(a.requestedAt)) };
   },
   'POST /approvals/decide': (body) => {
     requireAccount('principal');
@@ -83,6 +78,14 @@ const routes: Record<string, MockHandler> = {
     item.status = decision === 'approve' ? 'approved' : 'returned';
     item.decidedAt = now();
     item.remark = text || null;
+    Object.values(db.me).forEach((me) =>
+      me.leaves.forEach((leave) => {
+        if (leave.approvalId !== id) return;
+        leave.status = decision === 'approve' ? 'approved' : 'rejected';
+        leave.decidedBy = 'Kiran Desai';
+        leave.remark = text || null;
+      }),
+    );
     return { ok: true };
   },
 
@@ -115,11 +118,34 @@ const routes: Record<string, MockHandler> = {
     if (amount !== total) throw new MockHttpError(422, `Amount received must be ${formatRupees(total)} for the chosen dues.`);
     if (mode !== 'cash' && !reference?.trim()) throw new MockHttpError(422, 'Enter the transaction or cheque number.');
     db.dues[studentId] = dues.filter((due) => !dueIds.includes(due.id));
-    if (mode === 'cash') db.cashInHand += amount;
+    if (mode === 'cash') {
+      db.cashInHand += amount;
+      db.handedOverAt = null;
+    }
     db.collectedToday = { amount: db.collectedToday.amount + amount, receipts: db.collectedToday.receipts + 1 };
+    const modeTotal = db.modeTotals.find((m) => m.mode === mode);
+    if (modeTotal) {
+      modeTotal.amount += amount;
+      modeTotal.count += 1;
+    }
     const number = receiptNumber(db.receiptSerial);
+    const student = COLLECT_STUDENTS.find((item) => item.id === studentId);
+    const receiptId = `rc_${db.receiptSerial}`;
+    db.receipts.unshift({
+      id: receiptId,
+      number,
+      studentName: student?.name ?? '',
+      classLabel: student?.classLabel ?? '',
+      amount,
+      mode,
+      at: now(),
+      items: selected.map((due) => ({ title: due.title, amount: due.amount })),
+      reference: reference?.trim() || null,
+      parentName: student?.parentName ?? '',
+      collectedBy: 'Hiral Modi',
+    });
     db.receiptSerial += 1;
-    return { receiptNumber: number };
+    return { receiptId, receiptNumber: number };
   },
 };
 

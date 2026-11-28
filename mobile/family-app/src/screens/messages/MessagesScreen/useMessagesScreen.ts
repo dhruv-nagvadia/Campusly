@@ -1,25 +1,18 @@
 import { useState } from 'react';
 
+import { useAppNavigation } from '@/navigation/useAppNavigation';
 import { useGetMessagesQuery, useMarkCircularReadMutation } from '@/redux/api/messages/messagesApi';
-import type { CircularCategory } from '@/redux/api/messages/types';
+import { categoryStyle } from '@/utils/categoryStyle';
 import { formatRelativeDay } from '@/utils/formatDate';
 import { getErrorMessage } from '@/utils/getErrorMessage';
-import { showComingSoon } from '@/utils/showComingSoon';
-import type { IconName } from '@/utils/types';
 
 import type { CircularRow, MessagesTab, ThreadRow } from './types';
 
-const CATEGORY_ICON: Record<CircularCategory, IconName> = {
-  event: 'sparkles-outline',
-  notice: 'megaphone-outline',
-  holiday: 'calendar-outline',
-  fees: 'receipt-outline',
-};
-
 export const useMessagesScreen = () => {
+  const { navigation } = useAppNavigation();
   const [tab, setTab] = useState<MessagesTab>('circulars');
   const [search, setSearch] = useState('');
-  const { data, isLoading, isError, error, refetch } = useGetMessagesQuery();
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetMessagesQuery();
   const [markCircularRead] = useMarkCircularReadMutation();
 
   const query = search.trim().toLowerCase();
@@ -31,7 +24,7 @@ export const useMessagesScreen = () => {
       preview: item.preview,
       date: formatRelativeDay(item.sentAt),
       unread: !item.read,
-      icon: CATEGORY_ICON[item.category],
+      icon: categoryStyle(item.category).icon,
       tag: item.tag,
     }));
 
@@ -48,6 +41,7 @@ export const useMessagesScreen = () => {
 
   const onOpenCircular = (row: CircularRow) => {
     if (row.unread) markCircularRead({ id: row.id });
+    navigation.navigate('CircularDetail', { id: row.id });
   };
 
   return {
@@ -61,11 +55,12 @@ export const useMessagesScreen = () => {
     threads,
     noResults: query.length > 0 && circulars.length === 0,
     isLoading,
+    refreshing: isFetching && !isLoading,
     errorMessage: isError ? getErrorMessage(error) : null,
     onRetry: refetch,
     onChangeTab: setTab,
     onSearch: setSearch,
     onOpenCircular,
-    onOpenThread: () => showComingSoon('Chat'),
+    onOpenThread: (id: string) => navigation.navigate('ChatThread', { id }),
   };
 };

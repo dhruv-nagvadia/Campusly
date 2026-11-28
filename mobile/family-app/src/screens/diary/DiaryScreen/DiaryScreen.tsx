@@ -1,13 +1,12 @@
 import React from 'react';
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
-import { Ionicons } from '@react-native-vector-icons/ionicons';
+import { Text } from 'react-native';
 
-import Card from '@/components/Card';
-import Pill from '@/components/Pill';
+import HomeworkCard from '@/components/HomeworkCard';
+import NoteCard from '@/components/NoteCard';
+import ReplySheet from '@/components/ReplySheet';
 import ScreenContainer from '@/components/ScreenContainer';
 import SegmentedControl from '@/components/SegmentedControl';
 import StateView from '@/components/StateView';
-import { Color, Size, Tone } from '@/utils/Theme';
 
 import { styles } from './styles';
 import { useDiaryScreen } from './useDiaryScreen';
@@ -17,29 +16,33 @@ const DiaryScreen = () => {
     tab,
     tabs,
     sections,
+    emptyTitle,
     emptyMessage,
     pendingId,
+    replyNoteTitle,
+    replyVisible,
+    isReplying,
     isLoading,
+    refreshing,
     errorMessage,
-    onRetry,
+    onRefresh,
     onChangeTab,
     onToggleDone,
+    onOpenHomework,
     onOpenAttachment,
     onReply,
+    onCloseReply,
+    onSendReply,
   } = useDiaryScreen();
 
   if (isLoading) return <StateView status="loading" />;
-  if (errorMessage) return <StateView status="error" message={errorMessage} onRetry={onRetry} />;
+  if (errorMessage) return <StateView status="error" message={errorMessage} onRetry={onRefresh} />;
 
   return (
-    <ScreenContainer>
+    <ScreenContainer refreshing={refreshing} onRefresh={onRefresh}>
       <SegmentedControl options={tabs} value={tab} onChange={onChangeTab} />
 
-      {sections.length === 0 ? (
-        <View style={styles.empty}>
-          <StateView status="empty" message={emptyMessage} />
-        </View>
-      ) : null}
+      {sections.length === 0 ? <StateView status="empty" title={emptyTitle} message={emptyMessage} icon="book-outline" inline /> : null}
 
       {sections.map((section) => (
         <React.Fragment key={section.key}>
@@ -48,65 +51,31 @@ const DiaryScreen = () => {
           </Text>
           {section.items.map((item) =>
             item.kind === 'homework' ? (
-              <Card key={item.id} accent={item.subjectTone}>
-                <View style={styles.topRow}>
-                  <Pill label={item.subject} tone={item.subjectTone} icon={item.subjectIcon} />
-                  <Text style={[styles.dueText, { color: item.dueTone === 'neutral' ? Color.textSecondary : Tone[item.dueTone].text }]}>
-                    {item.dueLabel}
-                  </Text>
-                </View>
-                <Text style={[styles.title, item.done && styles.titleDone]}>{item.title}</Text>
-                {item.details ? <Text style={styles.details}>{item.details}</Text> : null}
-                {item.attachment ? (
-                  <Pressable accessibilityRole="button" onPress={onOpenAttachment} style={styles.attachment}>
-                    <Ionicons name="attach-outline" size={Size.iconSm + 2} color={Color.textSecondary} />
-                    <Text style={styles.attachmentText}>
-                      {item.attachment.name} · {item.attachment.sizeLabel}
-                    </Text>
-                  </Pressable>
-                ) : null}
-                <View style={styles.footerRow}>
-                  <Text style={styles.footer}>{item.footer}</Text>
-                  <Pressable
-                    accessibilityRole="checkbox"
-                    accessibilityState={{ checked: item.done, busy: pendingId === item.id }}
-                    disabled={pendingId === item.id}
-                    onPress={() => onToggleDone(item.id, item.done)}
-                    style={[styles.doneButton, item.done && styles.doneButtonActive]}
-                  >
-                    {pendingId === item.id ? (
-                      <ActivityIndicator size="small" color={Color.primary} />
-                    ) : (
-                      <Ionicons
-                        name={item.done ? 'checkbox' : 'square-outline'}
-                        size={Size.iconSm + 2}
-                        color={item.done ? Color.success : Color.textSecondary}
-                      />
-                    )}
-                    <Text style={[styles.doneLabel, item.done && styles.doneLabelActive]}>
-                      {item.done ? 'Done' : 'Mark done'}
-                    </Text>
-                  </Pressable>
-                </View>
-              </Card>
+              <HomeworkCard
+                key={item.id}
+                item={item}
+                pending={pendingId === item.id}
+                onToggleDone={() => onToggleDone(item.id, item.done)}
+                onPress={() => onOpenHomework(item.id)}
+                onOpenAttachment={() => item.attachment && onOpenAttachment(item.attachment.name)}
+              />
             ) : (
-              <Card key={item.id} accent="info">
-                <View style={styles.noteHeader}>
-                  <Ionicons name="information-circle-outline" size={Size.iconSm + 2} color={Color.primary} />
-                  <Text style={styles.noteTitle}>{item.title}</Text>
-                </View>
-                <Text style={styles.noteText}>{item.text}</Text>
-                <View style={styles.footerRow}>
-                  <Text style={styles.footer}>{item.footer}</Text>
-                  <Pressable accessibilityRole="button" onPress={onReply} hitSlop={8}>
-                    <Text style={styles.reply}>Reply</Text>
-                  </Pressable>
-                </View>
-              </Card>
+              <NoteCard key={item.id} title={item.title} text={item.text} footer={item.footer} onReply={() => onReply(item.id)} />
             ),
           )}
         </React.Fragment>
       ))}
+
+      <ReplySheet
+        visible={replyVisible}
+        title="Reply to note"
+        subtitle={replyNoteTitle}
+        placeholder="Write your reply"
+        submitLabel="Send reply"
+        sending={isReplying}
+        onSubmit={onSendReply}
+        onClose={onCloseReply}
+      />
     </ScreenContainer>
   );
 };

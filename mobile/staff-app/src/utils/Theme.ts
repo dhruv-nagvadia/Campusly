@@ -42,6 +42,14 @@ export const Color = {
   notification: '#e5484d',
   shadow: '#152238',
   scrim: 'rgba(16, 24, 39, 0.48)',
+  skeleton: '#e6ebf3',
+  mapLand: '#edf1f6',
+  mapBlock: '#e2e8f0',
+  mapPark: '#d9f0e2',
+  mapWater: '#d4e6fb',
+  mapRoad: '#ffffff',
+  heroStart: '#275dce',
+  heroEnd: '#1d4aa8',
 } as const;
 
 export const Tone: Record<ToneName, ToneColors> = {
@@ -107,9 +115,40 @@ export const Size = {
   iconBox: 40,
   iconBoxLg: 52,
   dateBlock: 48,
+  mapHeight: 320,
+  mapDot: 12,
+  mapPin: 34,
+  mapRoad: 10,
+  mapRoute: 5,
   placeholderIcon: 40,
   accentBar: 4,
   dot: 8,
   badge: 18,
   border: 1,
+} as const;
+
+/** Soft elevation for floating surfaces (toasts, sheets, hero cards). */
+export const Shadow = {
+  card: {
+    shadowColor: Color.shadow,
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    shadowOffset: { width: 0, height: 2 },
+    elevation: 2,
+  },
+  floating: {
+    shadowColor: Color.shadow,
+    shadowOpacity: 0.16,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
+    elevation: 8,
+  },
+} as const;
+
+/** Animation durations in ms. */
+export const Motion = {
+  fast: 150,
+  base: 250,
+  toast: 2800,
+  pulse: 900,
 } as const;

@@ -9,3 +9,9 @@ export const MOCK_DELAY_MS = 400;
 
 export const MOBILE_LENGTH = 10;
 export const OTP_LENGTH = 6;
+
+export const APP_VERSION = '1.0.0';
+
+/** Demo school contact (demo data, not a real school). */
+export const SCHOOL_PHONE = '079 4000 1234';
+export const SCHOOL_EMAIL = 'office@demo-school.example';

@@ -7,6 +7,8 @@ export interface SessionUser {
   role: FamilyRole;
   roleLabel: string;
   schoolName: string;
+  /** Student profiles: class and roll, for example "Class 5-A · Roll 12". */
+  detail?: string;
 }
 
 export interface RequestOtpBody {
@@ -24,7 +26,16 @@ export interface VerifyOtpBody {
   code: string;
 }
 
+/** One mobile can open more than one profile (a parent and a student on the same number). */
 export interface VerifyOtpResponse {
+  profiles: SessionUser[];
+}
+
+export interface SelectProfileBody {
+  profileId: string;
+}
+
+export interface SessionResponse {
   token: string;
   user: SessionUser;
 }

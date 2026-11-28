@@ -27,6 +27,8 @@ const ApprovalsScreen = () => {
     returnError,
     isReturning,
     isLoading,
+    refreshing,
+    onOpen,
     errorMessage,
     onRetry,
     onChangeTab,
@@ -41,7 +43,7 @@ const ApprovalsScreen = () => {
   if (errorMessage) return <StateView status="error" message={errorMessage} onRetry={onRetry} />;
 
   return (
-    <ScreenContainer>
+    <ScreenContainer refreshing={refreshing} onRefresh={onRetry}>
       <SegmentedControl options={tabs} value={tab} onChange={onChangeTab} />
       <FilterChips options={filters} value={filter} onChange={onChangeFilter} />
       {tab === 'waiting' ? <Text style={styles.note}>You cannot approve your own requests.</Text> : null}
@@ -49,7 +51,7 @@ const ApprovalsScreen = () => {
       {cards.length === 0 ? <StateView status="empty" message={emptyMessage} /> : null}
 
       {cards.map((card) => (
-        <Card key={card.id}>
+        <Card key={card.id} onPress={() => onOpen(card.id)}>
           <View style={styles.topRow}>
             <Pill label={card.typeLabel} tone={card.typeTone} />
             <Text style={styles.time}>{card.time}</Text>

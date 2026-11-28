@@ -1,5 +1,14 @@
-import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import type { IconName } from '@/utils/types';
 
-import type { MainTabParamList } from '@/navigation/types';
+export interface MoreItem {
+  key: string;
+  label: string;
+  icon: IconName;
+  detail?: string;
+  onPress: () => void;
+}
 
-export type MoreNavigation = BottomTabNavigationProp<MainTabParamList, 'More'>;
+export interface MoreSection {
+  title: string;
+  items: MoreItem[];
+}

@@ -61,6 +61,58 @@ export const styles = StyleSheet.create({
     fontSize: FontSize.sm,
     color: Color.textSecondary,
   },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing.xs,
+    borderRadius: Radius.xl,
+    borderWidth: Size.border,
+    borderColor: Color.border,
+    backgroundColor: Color.white,
+  },
+  goal: {
+    gap: Spacing.xxs,
+  },
+  goalDivider: {
+    paddingTop: Spacing.sm,
+    borderTopWidth: Size.border,
+    borderTopColor: Color.border,
+  },
+  goalTitle: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
+    color: Color.textSecondary,
+  },
+  goalValue: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.bold,
+    color: Color.textPrimary,
+  },
+  listRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+    padding: Spacing.sm,
+  },
+  listTitle: {
+    fontSize: FontSize.md - 1,
+    fontWeight: FontWeight.semibold,
+    color: Color.textPrimary,
+  },
+  trailing: {
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.semibold,
+    color: Color.textSecondary,
+  },
+  pressed: {
+    backgroundColor: Color.sunken,
+  },
+  punch: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
   person: {
     flexDirection: 'row',
     alignItems: 'center',

@@ -1,21 +1,36 @@
 import type { IconName, ToneName } from '@/utils/types';
 
-export interface PersonStatus {
-  label: string;
-  tone: ToneName;
-  icon?: IconName;
-}
+/** Where a Home card or quick action leads. */
+export type HomeTarget = 'Fees' | 'Diary' | 'Messages' | 'Attendance' | 'Results' | 'Calendar' | 'BusTracking';
 
-export interface HomePerson {
+export interface HomeChild {
   id: string;
   name: string;
   initials: string;
   detail: string;
-  status?: PersonStatus;
+  status: { label: string; tone: ToneName; icon: IconName };
 }
 
-/** Which tab a Home card opens. */
-export type HomeCardTarget = 'Fees' | 'Diary' | 'Messages';
+export interface HomeFeesDue {
+  amount: number;
+  title: string;
+  dueDate: string;
+}
+
+export interface HomeBus {
+  etaMinutes: number;
+  /** "On the way", "At school", "Trip not started". */
+  statusLabel: string;
+  stopName: string;
+  live: boolean;
+}
+
+export interface HomePickup {
+  id: string;
+  personName: string;
+  relation: string;
+  time: string;
+}
 
 export interface HomeCard {
   id: string;
@@ -24,7 +39,7 @@ export interface HomeCard {
   detail: string;
   tone: ToneName;
   icon: IconName;
-  target?: HomeCardTarget;
+  target?: HomeTarget;
 }
 
 export interface HomeEvent {
@@ -38,11 +53,12 @@ export interface HomeSummary {
   greetingName: string;
   initials: string;
   schoolName: string;
-  /** Unread circulars and notes: the dot on the bell. */
+  /** Unread notifications: the dot on the bell. */
   unreadCount: number;
-  /** Heading above people, for example "Your children". */
-  peopleTitle: string;
-  people: HomePerson[];
+  child: HomeChild;
+  feesDue: HomeFeesDue | null;
+  bus: HomeBus;
+  pickup: HomePickup | null;
   cards: HomeCard[];
   upcoming: HomeEvent[];
 }

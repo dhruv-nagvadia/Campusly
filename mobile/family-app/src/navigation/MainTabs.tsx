@@ -11,7 +11,7 @@ import { Color, FontSize, FontWeight } from '@/utils/Theme';
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
 const MainTabs = () => {
-  const { tabs, badgeFor } = useMainTabs();
+  const { role, tabs, badgeFor } = useMainTabs();
 
   return (
     <Tab.Navigator
@@ -32,7 +32,7 @@ const MainTabs = () => {
         <Tab.Screen
           key={tab.name}
           name={tab.name}
-          component={screenForTab(tab.name)}
+          component={screenForTab(role, tab.name)}
           options={{
             title: tab.label,
             headerShown: !HEADERLESS_TABS.includes(tab.name),

@@ -14,6 +14,8 @@ export interface HomeworkEntry {
   teacherName: string;
   attachment: Attachment | null;
   done: boolean;
+  /** Steps or notes the teacher added, shown on the detail screen. */
+  instructions: string[];
 }
 
 export interface NoteEntry {
@@ -24,6 +26,8 @@ export interface NoteEntry {
   postedAt: string;
   teacherName: string;
   read: boolean;
+  /** Chat thread the reply goes to. */
+  threadId: string;
 }
 
 export type DiaryEntry = HomeworkEntry | NoteEntry;
@@ -37,4 +41,9 @@ export interface DiaryFeed {
 export interface MarkHomeworkBody {
   id: string;
   done: boolean;
+}
+
+export interface ReplyNoteBody {
+  noteId: string;
+  text: string;
 }

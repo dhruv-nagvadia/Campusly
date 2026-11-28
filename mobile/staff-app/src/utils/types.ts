@@ -23,3 +23,25 @@ export interface SubjectStyle {
   tone: ToneName;
   icon: IconName;
 }
+
+
+
+/** A stop drawn on the trip map. */
+export interface TripMapStop {
+  name: string;
+  time: string;
+  lat: number;
+  lng: number;
+  /** The family's own stop: shown with a home pin and a "Your stop" label. */
+  isMyStop?: boolean;
+}
+
+/** Where the bus is on the map right now. */
+export interface TripMapBus {
+  /** [latitude, longitude] */
+  point: [number, number];
+  /** Index in the path of the last point the bus has passed. */
+  pathIndex: number;
+  /** Stops up to this index are drawn as passed. */
+  doneUpTo: number;
+}

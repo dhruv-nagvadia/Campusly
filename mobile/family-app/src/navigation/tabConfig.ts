@@ -12,7 +12,7 @@ export const ROLE_TABS: Record<FamilyRole, TabItem[]> = {
     { name: 'Messages', label: 'Messages', icon: 'chatbubble-outline', activeIcon: 'chatbubble' },
   ],
   student: [
-    { name: 'Exams', label: 'Exams', icon: 'document-text-outline', activeIcon: 'document-text' },
+    { name: 'Exams', label: 'Exams', icon: 'ribbon-outline', activeIcon: 'ribbon' },
     { name: 'Notices', label: 'Notices', icon: 'megaphone-outline', activeIcon: 'megaphone' },
     { name: 'Homework', label: 'Homework', icon: 'create-outline', activeIcon: 'create' },
   ],
@@ -20,7 +20,3 @@ export const ROLE_TABS: Record<FamilyRole, TabItem[]> = {
 
 /** Tabs whose screen draws its own top area (no header bar). */
 export const HEADERLESS_TABS: TabName[] = ['Home'];
-
-const ALL_TABS: TabItem[] = [HOME_TAB, ...Object.values(ROLE_TABS).flat(), MORE_TAB];
-
-export const tabLabel = (name: TabName): string => ALL_TABS.find((tab) => tab.name === name)?.label ?? name;

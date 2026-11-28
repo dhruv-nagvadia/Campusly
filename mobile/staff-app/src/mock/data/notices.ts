@@ -1,0 +1,11 @@
+import { daysFromNow } from '@/mock/data/dates';
+import type { Notice } from '@/redux/api/notices/types';
+
+export const buildNotices = (): Notice[] => [
+  { id: 'sn_meeting', title: 'Staff meeting on Saturday at 2:45 pm', body: 'All teaching and office staff meet in the conference room on Saturday at 2:45 pm. Agenda: Unit Test 2 duties, Annual Day roles and the new gate pass.', category: 'admin', audience: 'All staff', postedBy: 'Kiran Desai, Principal', postedAt: daysFromNow(0, 8, 0), read: false, important: true, attachment: null },
+  { id: 'sn_invigilation', title: 'Unit Test 2: invigilation duties', body: 'Invigilation duties for Unit Test 2 (8 to 14 December) are attached. Report 15 minutes before each paper.', category: 'academic', audience: 'Teachers', postedBy: 'Examination cell', postedAt: daysFromNow(-1, 12, 30), read: false, important: false, attachment: { name: 'ut2-duties.pdf', sizeLabel: '210 KB' } },
+  { id: 'sn_annual', title: 'Annual Day rehearsal schedule', body: 'Rehearsals are on 14, 15 and 17 December after school until 4:30 pm. Class teachers please send the final list of performers by Friday.', category: 'event', audience: 'Teachers', postedBy: 'Anjali Mehta, Coordinator', postedAt: daysFromNow(-2, 15, 0), read: true, important: false, attachment: null },
+  { id: 'sn_winter', title: 'Winter timings from 1 December', body: 'From 1 December, school starts at 8:15 am. Staff should arrive by 8:00 am. Buses leave 10 minutes later than now.', category: 'admin', audience: 'All staff', postedBy: 'School office', postedAt: daysFromNow(-3, 11, 0), read: true, important: false, attachment: null },
+  { id: 'sn_route3', title: 'Route 3 morning timing change', body: 'Because of road work near Shilaj Circle, Route 3 starts at 6:55 am from Monday. Every stop moves 5 minutes earlier.', category: 'transport', audience: 'Drivers and transport', postedBy: 'Transport desk', postedAt: daysFromNow(-4, 16, 30), read: false, important: true, attachment: null },
+  { id: 'sn_holiday', title: 'Holiday on 25 December', body: 'The school is closed on Friday, 25 December for Christmas.', category: 'holiday', audience: 'All staff', postedBy: 'School office', postedAt: daysFromNow(-6, 11, 0), read: true, important: false, attachment: null },
+];

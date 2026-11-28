@@ -9,6 +9,22 @@ import { mockBaseQuery } from '@/mock/mockBaseQuery';
 export const baseApi = createApi({
   reducerPath: 'api',
   baseQuery: mockBaseQuery,
-  tagTypes: ['Home', 'Badges', 'Attendance', 'Approvals', 'Collection'],
+  tagTypes: [
+    'Home',
+    'Badges',
+    'Attendance',
+    'SchoolAttendance',
+    'Approvals',
+    'Collection',
+    'Receipts',
+    'MyAttendance',
+    'Leaves',
+    'Notices',
+    'Notifications',
+    'Homework',
+    'Chat',
+    'Timetable',
+    'Trip',
+  ],
   endpoints: () => ({}),
 });

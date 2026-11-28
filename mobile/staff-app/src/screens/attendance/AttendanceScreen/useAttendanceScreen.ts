@@ -1,12 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Alert } from 'react-native';
 
+import { useToast } from '@/hooks/useToast';
 import { useGetClassAttendanceQuery, useSubmitClassAttendanceMutation } from '@/redux/api/attendance/attendanceApi';
 import type { AttendanceMark } from '@/redux/api/attendance/types';
 import type { MarkOption } from '@/components/MarkToggle/types';
 import { formatTime, formatWeekday } from '@/utils/formatDate';
 import { getErrorMessage } from '@/utils/getErrorMessage';
-import { showComingSoon } from '@/utils/showComingSoon';
 
 import type { CountTile, StudentRow } from './types';
 
@@ -17,6 +16,7 @@ export const MARK_OPTIONS: MarkOption<AttendanceMark>[] = [
 ];
 
 export const useAttendanceScreen = () => {
+  const toast = useToast();
   const { data, isLoading, isError, error, refetch } = useGetClassAttendanceQuery();
   const [submit, { isLoading: isSubmitting }] = useSubmitClassAttendanceMutation();
   const [marks, setMarks] = useState<Record<string, AttendanceMark>>({});
@@ -58,9 +58,9 @@ export const useAttendanceScreen = () => {
   const onSubmit = async () => {
     try {
       await submit({ marks }).unwrap();
-      Alert.alert('Attendance submitted', `${data?.classLabel}: ${count('P') + late} present, ${count('A')} absent.`);
+      toast(`Attendance saved: ${count('P') + late} present, ${count('A')} absent. Parents of absent students are told.`);
     } catch (submitError) {
-      Alert.alert('Could not submit', getErrorMessage(submitError));
+      toast(getErrorMessage(submitError), 'danger');
     }
   };
 
@@ -81,7 +81,7 @@ export const useAttendanceScreen = () => {
     isLoading,
     errorMessage: isError ? getErrorMessage(error) : null,
     onRetry: refetch,
-    onPickClass: () => showComingSoon('Choose a class or period'),
+    onPickClass: () => toast('You are the class teacher of 5-A. Other periods open from your timetable.', 'info'),
     onMarkAllPresent: () => setMarks(Object.fromEntries(students.map((student) => [student.id, 'P' as const]))),
     onToggleSearch: () => {
       setSearchOpen((open) => !open);

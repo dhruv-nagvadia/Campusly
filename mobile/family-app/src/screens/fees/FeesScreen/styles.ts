@@ -68,6 +68,9 @@ export const styles = StyleSheet.create({
     gap: Spacing.sm,
     padding: Spacing.sm,
   },
+  pressed: {
+    backgroundColor: Color.sunken,
+  },
   rowDivider: {
     borderTopWidth: Size.border,
     borderTopColor: Color.border,

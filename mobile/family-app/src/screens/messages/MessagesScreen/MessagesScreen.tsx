@@ -28,6 +28,7 @@ const MessagesScreen = () => {
     onRetry,
     onChangeTab,
     onSearch,
+    refreshing,
     onOpenCircular,
     onOpenThread,
   } = useMessagesScreen();
@@ -36,7 +37,7 @@ const MessagesScreen = () => {
   if (errorMessage) return <StateView status="error" message={errorMessage} onRetry={onRetry} />;
 
   return (
-    <ScreenContainer>
+    <ScreenContainer refreshing={refreshing} onRefresh={onRetry}>
       <SegmentedControl options={tabs} value={tab} onChange={onChangeTab} />
 
       {tab === 'circulars' ? (

@@ -73,3 +73,6 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Map API keys (see src/config/mapKeys.example.ts)
+src/config/mapKeys.ts

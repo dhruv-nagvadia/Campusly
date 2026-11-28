@@ -1,6 +1,6 @@
 import { StyleSheet } from 'react-native';
 
-import { Color, FontSize, FontWeight, Radius, Size, Spacing } from '@/utils/Theme';
+import { Color, FontSize, FontWeight, Radius, Shadow, Size, Spacing } from '@/utils/Theme';
 
 export const styles = StyleSheet.create({
   header: {
@@ -25,35 +25,145 @@ export const styles = StyleSheet.create({
   bell: {
     padding: Spacing.xxs,
   },
-  bellDot: {
+  bellBadge: {
     position: 'absolute',
-    top: Spacing.xxs,
-    right: Spacing.xxs,
-    width: Size.dot + 2,
-    height: Size.dot + 2,
-    borderRadius: Radius.pill,
-    backgroundColor: Color.notification,
-    borderWidth: 2,
-    borderColor: Color.canvas,
+    top: -Spacing.xxxs,
+    right: -Spacing.xxs,
   },
-  person: {
+  pickup: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.sm,
+    padding: Spacing.md,
+    borderRadius: Radius.lg,
+    borderWidth: Size.border,
+    borderLeftWidth: Size.accentBar,
+    borderColor: Color.warningBorder,
+    borderLeftColor: Color.warning,
+    backgroundColor: Color.warningFaint,
   },
-  personText: {
+  pickupText: {
     flex: 1,
     gap: Spacing.xxxs,
   },
-  personStatus: {
-    alignSelf: 'center',
-  },
-  personName: {
+  pickupTitle: {
     fontSize: FontSize.md,
     fontWeight: FontWeight.semibold,
     color: Color.textPrimary,
   },
-  personDetail: {
+  pickupDetail: {
+    fontSize: FontSize.sm,
+    color: Color.textSecondary,
+  },
+  child: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  childText: {
+    flex: 1,
+    gap: Spacing.xxxs,
+  },
+  childName: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Color.textPrimary,
+  },
+  childDetail: {
+    fontSize: FontSize.sm,
+    color: Color.textSecondary,
+  },
+  hero: {
+    borderRadius: Radius.xl,
+    padding: Spacing.lg,
+    gap: Spacing.xxs,
+    backgroundColor: Color.primary,
+    overflow: 'hidden',
+    ...Shadow.floating,
+  },
+  heroCircle: {
+    position: 'absolute',
+    right: -Spacing.xxl,
+    top: -Spacing.xxl,
+    width: Size.iconBoxLg * 3,
+    height: Size.iconBoxLg * 3,
+    borderRadius: Radius.pill,
+    backgroundColor: Color.primaryDark,
+    opacity: 0.6,
+  },
+  heroLabel: {
+    fontSize: FontSize.sm,
+    fontWeight: FontWeight.semibold,
+    color: Color.white,
+    opacity: 0.85,
+  },
+  heroAmount: {
+    fontSize: FontSize.xxl + Spacing.xxs,
+    fontWeight: FontWeight.bold,
+    color: Color.white,
+  },
+  heroLine: {
+    fontSize: FontSize.sm,
+    color: Color.white,
+    opacity: 0.85,
+  },
+  heroButton: {
+    marginTop: Spacing.sm,
+    height: Size.buttonHeightMd + Spacing.xxs,
+    borderRadius: Radius.md,
+    backgroundColor: Color.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  heroButtonText: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.bold,
+    color: Color.primary,
+  },
+  paid: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  paidText: {
+    flex: 1,
+    gap: Spacing.xxxs,
+  },
+  actions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingVertical: Spacing.xs,
+    paddingHorizontal: Spacing.xs,
+    borderRadius: Radius.xl,
+    backgroundColor: Color.white,
+    borderWidth: Size.border,
+    borderColor: Color.border,
+  },
+  bus: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.sm,
+  },
+  busText: {
+    flex: 1,
+    gap: Spacing.xxxs,
+  },
+  busTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.xs,
+  },
+  busTitle: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Color.textPrimary,
+  },
+  busEta: {
+    fontSize: FontSize.lg,
+    fontWeight: FontWeight.bold,
+    color: Color.successText,
+  },
+  busMeta: {
     fontSize: FontSize.sm,
     color: Color.textSecondary,
   },
@@ -75,24 +185,6 @@ export const styles = StyleSheet.create({
   pressed: {
     backgroundColor: Color.sunken,
   },
-  dateBlock: {
-    width: Size.dateBlock,
-    height: Size.dateBlock,
-    borderRadius: Radius.md,
-    backgroundColor: Color.primarySoft,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  dateMonth: {
-    fontSize: FontSize.xxs,
-    fontWeight: FontWeight.bold,
-    color: Color.primary,
-  },
-  dateDay: {
-    fontSize: FontSize.lg,
-    fontWeight: FontWeight.bold,
-    color: Color.textPrimary,
-  },
   eventText: {
     flex: 1,
     gap: Spacing.xxxs,
@@ -105,10 +197,5 @@ export const styles = StyleSheet.create({
   eventWhen: {
     fontSize: FontSize.sm,
     color: Color.textSecondary,
-  },
-  empty: {
-    fontSize: FontSize.base,
-    color: Color.textSecondary,
-    padding: Spacing.md,
   },
 });

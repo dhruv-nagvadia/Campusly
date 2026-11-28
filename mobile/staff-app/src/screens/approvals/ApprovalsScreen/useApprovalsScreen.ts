@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Alert } from 'react-native';
+import { LayoutAnimation } from 'react-native';
 
+import { useToast } from '@/hooks/useToast';
+import { useAppNavigation } from '@/navigation/useAppNavigation';
 import { useDecideApprovalMutation, useGetApprovalsQuery } from '@/redux/api/approvals/approvalsApi';
 import type { ApprovalRequest, ApprovalType } from '@/redux/api/approvals/types';
 import { formatAgo, formatRelativeDay } from '@/utils/formatDate';
@@ -38,12 +40,14 @@ const toView = (item: ApprovalRequest): ApprovalCardView => ({
 });
 
 export const useApprovalsScreen = () => {
+  const toast = useToast();
+  const { navigation } = useAppNavigation();
   const [tab, setTab] = useState<ApprovalsTab>('waiting');
   const [filter, setFilter] = useState<ApprovalFilter>('all');
   const [pendingId, setPendingId] = useState<string | null>(null);
   const [returning, setReturning] = useState<ReturnTarget | null>(null);
   const [returnError, setReturnError] = useState<string | null>(null);
-  const { data, isLoading, isError, error, refetch } = useGetApprovalsQuery();
+  const { data, isLoading, isFetching, isError, error, refetch } = useGetApprovalsQuery();
   const [decide, { isLoading: isDeciding }] = useDecideApprovalMutation();
 
   const all = data?.items ?? [];
@@ -61,8 +65,10 @@ export const useApprovalsScreen = () => {
     setPendingId(id);
     try {
       await decide({ id, decision: 'approve' }).unwrap();
+      LayoutAnimation.easeInEaseOut();
+      toast('Approved. The requester is told right away.');
     } catch (approveError) {
-      Alert.alert('Could not approve', getErrorMessage(approveError));
+      toast(getErrorMessage(approveError), 'danger');
     } finally {
       setPendingId(null);
     }
@@ -74,6 +80,8 @@ export const useApprovalsScreen = () => {
     try {
       await decide({ id: returning.id, decision: 'return', remark }).unwrap();
       setReturning(null);
+      LayoutAnimation.easeInEaseOut();
+      toast('Returned with your remark', 'info');
     } catch (returnFailure) {
       setReturnError(getErrorMessage(returnFailure));
     }
@@ -99,6 +107,8 @@ export const useApprovalsScreen = () => {
     returnError,
     isReturning: isDeciding && returning !== null,
     isLoading,
+    refreshing: isFetching && !isLoading,
+    onOpen: (id: string) => navigation.navigate('ApprovalDetail', { id }),
     errorMessage: isError ? getErrorMessage(error) : null,
     onRetry: refetch,
     onChangeTab: (next: ApprovalsTab) => {

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { useVerifyOtpMutation } from '@/redux/api/auth/authApi';
+import { useSelectProfileMutation, useVerifyOtpMutation } from '@/redux/api/auth/authApi';
 import { useAppDispatch } from '@/redux/hooks';
 import { signedIn } from '@/redux/slices/session/sessionSlice';
 import { getErrorMessage } from '@/utils/getErrorMessage';
@@ -13,7 +13,9 @@ export const useOtpScreen = ({ navigation, route }: OtpScreenProps) => {
   const dispatch = useAppDispatch();
   const [code, setCode] = useState('');
   const [error, setError] = useState<string | null>(null);
-  const [verifyOtp, { isLoading }] = useVerifyOtpMutation();
+  const [verifyOtp, { isLoading: isVerifying }] = useVerifyOtpMutation();
+  const [selectProfile, { isLoading: isSelecting }] = useSelectProfileMutation();
+  const isLoading = isVerifying || isSelecting;
 
   const onChangeCode = (value: string) => {
     setCode(value.replace(/\D/g, ''));
@@ -27,7 +29,12 @@ export const useOtpScreen = ({ navigation, route }: OtpScreenProps) => {
       return;
     }
     try {
-      const session = await verifyOtp({ mobile, code }).unwrap();
+      const { profiles } = await verifyOtp({ mobile, code }).unwrap();
+      if (profiles.length > 1) {
+        navigation.navigate('ProfilePicker', { profiles });
+        return;
+      }
+      const session = await selectProfile({ profileId: profiles[0].id }).unwrap();
       dispatch(signedIn(session));
     } catch (verifyError) {
       setError(getErrorMessage(verifyError));
